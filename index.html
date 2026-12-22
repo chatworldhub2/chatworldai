@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a12">
+<title>ChatWorldAI</title>
+<meta name="description" content="Group chat rooms where everyone from ChatWorld talks with one smart AI.">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #060a12;          /* page */
+  --deep: #0a1020;         /* side panels */
+  --card: #101830;         /* raised things */
+  --card-2: #172243;       /* hover / inputs */
+  --line: rgba(150, 180, 255, .13);
+  --text: #e9eefc;
+  --muted: #8c9ac0;
+  --human: #8b7bff;        /* people */
+  --aurora-a: #5cf2c8;     /* the AI: mint */
+  --aurora-b: #4aa8ff;     /* the AI: sky */
+  --aurora-c: #8b7bff;
+  --warn: #ff7a90;
+  --ok: #3ddc97;
+  --radius: 16px;
+  --head: 'Sora', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--ink); color: var(--text); font: 15px/1.45 var(--body); -webkit-font-smoothing: antialiased; overflow: hidden; }
+body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(900px 500px at 78% -10%, rgba(92,242,200,.10), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(139,123,255,.12), transparent 60%); }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--aurora-b); outline-offset: 2px; }
+a { color: var(--aurora-b); }
+.muted { color: var(--muted); }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; display: inline-grid; place-items: center; font-size: 18px; color: var(--muted); }
+.icon-btn:hover { background: var(--card-2); color: var(--text); }
+
+/* ---------- The AI orb: the one memorable thing ---------- */
+.ai-orb { --s: 40px; position: relative; width: var(--s); height: var(--s); flex: none; border-radius: 50%; isolation: isolate;
+  box-shadow: 0 0 calc(var(--s) * .55) rgba(92,242,200,.42), 0 0 calc(var(--s) * 1.2) rgba(74,168,255,.18); animation: orbBreathe 4.2s ease-in-out infinite; }
+.ai-orb::before { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from 0deg, var(--aurora-a), var(--aurora-b), var(--aurora-c), var(--aurora-a)); animation: orbSpin 10s linear infinite; }
+.ai-orb::after { content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.95) 0 7%, rgba(255,255,255,.25) 12%, transparent 30%), radial-gradient(circle at 50% 50%, transparent 52%, rgba(6,10,18,.38) 100%); }
+.ai-orb.off { filter: grayscale(.85) brightness(.6); box-shadow: none; animation: none; }
+.ai-orb.off::before { animation-duration: 40s; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbBreathe { 50% { transform: scale(1.06); box-shadow: 0 0 calc(var(--s) * .8) rgba(92,242,200,.55), 0 0 calc(var(--s) * 1.6) rgba(74,168,255,.25); } }
+
+/* ---------- Splash + login ---------- */
+#splash { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--ink); }
+.screen { position: relative; height: 100%; overflow-y: auto; display: grid; place-items: center; padding: 24px 16px; }
+.login-card { width: min(420px, 100%); padding: 28px 24px 22px; border-radius: 24px; background: linear-gradient(180deg, rgba(23,34,67,.72), rgba(16,24,48,.72)); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); backdrop-filter: blur(10px); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 46px; height: 46px; border-radius: 14px; }
+.brand h1 { margin: 0; font: 700 26px/1 var(--head); letter-spacing: -.3px; }
+.chip-ai { display: inline-flex; align-items: center; margin-left: 8px; padding: 3px 9px; border-radius: 999px; font: 700 13px/1.2 var(--head); color: #04201a; background: linear-gradient(135deg, var(--aurora-a), var(--aurora-b)); vertical-align: 3px; }
+.login-lead { margin: 18px 0 4px; font: 600 19px/1.3 var(--head); }
+.login-sub { margin: 0 0 18px; color: var(--muted); }
+.field { display: block; margin-bottom: 12px; }
+.field > span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.field input { width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink); font-size: 16px; }
+.field input:focus { border-color: var(--aurora-b); outline: none; box-shadow: 0 0 0 3px rgba(74,168,255,.2); }
+.btn-main { width: 100%; height: 48px; margin-top: 4px; border-radius: 13px; font: 700 16px var(--head); color: #04201a; background: linear-gradient(135deg, var(--aurora-a), var(--aurora-b)); box-shadow: 0 8px 26px rgba(74,168,255,.28); }
+.btn-main:hover:not(:disabled) { filter: brightness(1.07); }
+.btn-main:disabled { opacity: .6; cursor: default; }
+.form-error { min-height: 20px; margin: 6px 0 0; color: var(--warn); font-size: 14px; }
+.login-foot { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.how { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 14px; }
+.how li { display: flex; gap: 10px; align-items: flex-start; }
+.how b { color: var(--text); font-weight: 600; }
+
+/* ---------- App shell ---------- */
+#app { position: relative; height: 100%; display: grid; grid-template-columns: 272px minmax(0, 1fr) 300px; }
+.rooms, .people { background: var(--deep); display: flex; flex-direction: column; min-height: 0; }
+.rooms { border-right: 1px solid var(--line); }
+.people { border-left: 1px solid var(--line); }
+.panel-head { display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; }
+.panel-head .brand img { width: 34px; height: 34px; border-radius: 10px; }
+.panel-head .brand h1 { font-size: 18px; }
+.panel-head .chip-ai { font-size: 11px; padding: 2px 7px; margin-left: 6px; }
+.panel-title { margin: 0; padding: 6px 18px 8px; font: 600 12px var(--head); color: var(--muted); letter-spacing: .4px; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.room-list { padding: 0 10px 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+.room { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 14px; text-align: left; color: var(--muted); }
+.room:hover { background: var(--card); color: var(--text); }
+.room.on { background: var(--card-2); color: var(--text); box-shadow: inset 3px 0 0 var(--aurora-a); }
+.room .emo { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--card); font-size: 19px; }
+.room .rt { min-width: 0; flex: 1; }
+.room .rt b { display: block; font: 600 15px var(--head); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.room .rt small { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot-unread { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--human); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.me-bar { display: flex; align-items: center; gap: 10px; padding: 12px 14px calc(12px + var(--safe-b)); border-top: 1px solid var(--line); }
+.me-bar .who { min-width: 0; flex: 1; line-height: 1.25; }
+.me-bar .who b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.me-bar .who a, .me-bar .who small { font-size: 12.5px; }
+.link-btn { color: var(--muted); font-size: 13px; padding: 6px 8px; border-radius: 8px; }
+.link-btn:hover { color: var(--text); background: var(--card); }
+
+.chat { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+.chat-head { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: rgba(10,16,32,.7); backdrop-filter: blur(8px); }
+.chat-head .t { min-width: 0; flex: 1; }
+.chat-head .t b { display: block; font: 600 17px var(--head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-head .t small { display: block; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.here-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; }
+.here-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.only-narrow { display: none; }
+
+.feed { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 10px 16px 6px; scroll-behavior: auto; }
+.feed-inner { max-width: 820px; margin: 0 auto; }
+.day { display: flex; align-items: center; gap: 12px; margin: 16px 0 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.day::before, .day::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.older { display: block; margin: 8px auto 4px; padding: 8px 16px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; }
+.older:hover { background: var(--card-2); color: var(--text); }
+
+.msg { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 3px 8px; margin: 0 -8px; border-radius: 12px; }
+.msg:hover { background: rgba(23,34,67,.45); }
+.msg.cont { padding-top: 0; padding-bottom: 0; }
+.msg.cont .av { visibility: hidden; height: 0; }
+.msg.first { margin-top: 10px; }
+.av { width: 40px; height: 40px; position: relative; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; position: relative; color: #fff; font: 700 16px var(--head); text-shadow: 0 1px 2px rgba(0,0,0,.35); flex: none; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.avatar.sm { width: 32px; height: 32px; font-size: 13px; }
+.avatar.lg { width: 96px; height: 96px; font-size: 38px; }
+.msg-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.msg-name { font: 600 15px var(--head); cursor: pointer; }
+.msg-name:hover { text-decoration: underline; }
+.msg-time { color: var(--muted); font-size: 12px; }
+.badge-ai { padding: 1px 7px; border-radius: 999px; font: 700 11px var(--head); color: #04201a; background: linear-gradient(135deg, var(--aurora-a), var(--aurora-b)); }
+.badge-mod { padding: 1px 7px; border-radius: 999px; font: 700 11px var(--head); color: #fff; background: var(--human); }
+.msg-body { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.mention { padding: 0 4px; border-radius: 6px; background: rgba(139,123,255,.2); color: #c9c1ff; font-weight: 600; }
+.mention.ai { background: rgba(92,242,200,.16); color: var(--aurora-a); }
+.msg.ai .msg-body { margin-top: 3px; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: linear-gradient(180deg, rgba(92,242,200,.08), rgba(74,168,255,.06)); border: 1px solid rgba(92,242,200,.22); box-shadow: 0 0 22px rgba(92,242,200,.06); }
+.msg.system .msg-body { color: var(--muted); font-style: italic; }
+.msg-actions { position: absolute; right: 8px; top: -12px; display: none; gap: 2px; padding: 3px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); }
+.msg:hover .msg-actions, .msg:focus-within .msg-actions { display: flex; }
+.msg-actions button { padding: 4px 9px; border-radius: 7px; font-size: 13px; color: var(--muted); }
+.msg-actions button:hover { background: var(--card); color: var(--warn); }
+@media (hover: none) { .msg-actions { display: flex; position: static; background: none; border: 0; padding: 0; grid-column: 2; justify-self: start; } .msg-actions button { padding: 2px 0; font-size: 12px; } }
+
+.empty { margin: 8vh auto 0; max-width: 420px; text-align: center; color: var(--muted); }
+.empty .ai-orb { --s: 64px; margin: 0 auto 16px; }
+.empty b { display: block; color: var(--text); font: 600 20px var(--head); margin-bottom: 6px; }
+.thinking { display: flex; align-items: center; gap: 10px; padding: 4px 0 8px; color: var(--muted); font-size: 13px; }
+.thinking .ai-orb { --s: 22px; }
+.thinking .dots span { display: inline-block; width: 5px; height: 5px; margin-right: 3px; border-radius: 50%; background: var(--aurora-a); animation: blink 1.2s infinite both; }
+.thinking .dots span:nth-child(2) { animation-delay: .15s; } .thinking .dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+.new-pill { position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: var(--human); color: #fff; font-weight: 600; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; }
+
+.composer { padding: 8px 16px calc(12px + var(--safe-b)); }
+.composer-in { max-width: 820px; margin: 0 auto; }
+.compose-row { display: flex; align-items: flex-end; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.compose-row:focus-within { border-color: rgba(74,168,255,.55); box-shadow: 0 0 0 3px rgba(74,168,255,.14); }
+.compose-row textarea { flex: 1; min-width: 0; max-height: 150px; padding: 9px 0; border: 0; background: none; resize: none; outline: none; font-size: 16px; line-height: 1.35; }
+.ask-ai { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 12px; color: var(--aurora-a); background: rgba(92,242,200,.1); font-weight: 700; font-size: 13px; }
+.ask-ai:hover { background: rgba(92,242,200,.18); }
+.send { flex: none; width: 44px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #04201a; background: linear-gradient(135deg, var(--aurora-a), var(--aurora-b)); font-size: 18px; font-weight: 800; }
+.send:disabled { opacity: .45; cursor: default; }
+.compose-note { margin: 6px 4px 0; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 10px; }
+.compose-note .count.warn { color: var(--warn); }
+
+/* ---------- People panel ---------- */
+.ai-card { margin: 4px 12px 8px; padding: 14px; border-radius: var(--radius); display: flex; gap: 12px; align-items: center; background: linear-gradient(135deg, rgba(92,242,200,.10), rgba(139,123,255,.10)); border: 1px solid rgba(92,242,200,.22); }
+.ai-card .ai-orb { --s: 46px; }
+.ai-note { margin: 0 14px 8px; font-size: 12px; line-height: 1.4; }
+.ai-toggle { margin: 0 12px 10px; width: calc(100% - 24px); padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(92,242,200,.35); background: rgba(92,242,200,.08); color: var(--aurora-a); font: 600 13px var(--head); cursor: pointer; }
+.ai-toggle:hover { background: rgba(92,242,200,.16); }
+.ai-toggle:focus-visible { outline: 2px solid var(--aurora-a); outline-offset: 2px; }
+.ai-card b { display: block; font: 600 15px var(--head); }
+.ai-card small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.search { margin: 4px 12px 8px; }
+.search input { width: 100%; height: 38px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--ink); font-size: 14px; }
+.person { display: flex; align-items: center; gap: 10px; width: calc(100% - 16px); margin: 0 8px; padding: 7px 10px; border-radius: 12px; text-align: left; }
+.person:hover { background: var(--card); }
+.person .nm { min-width: 0; flex: 1; line-height: 1.2; }
+.person .nm b { display: block; font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.person .nm small { color: var(--muted); font-size: 12px; }
+.status { width: 10px; height: 10px; border-radius: 50%; background: #3a4670; flex: none; }
+.status.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.people-count { color: var(--muted); font-weight: 500; }
+.nopm { margin: 8px 12px 12px; padding: 10px 12px; border-radius: 12px; background: var(--card); color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+/* ---------- Drawers (small screens) ---------- */
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(2,4,10,.66); }
+@media (max-width: 1100px) {
+  #app { grid-template-columns: 272px minmax(0, 1fr); }
+  .people { position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; width: min(320px, 90vw); transform: translateX(105%); transition: transform .22s ease; box-shadow: -20px 0 50px rgba(0,0,0,.5); }
+  .people.open { transform: none; }
+  .only-narrow { display: inline-grid; }
+}
+@media (max-width: 760px) {
+  #app { grid-template-columns: minmax(0, 1fr); }
+  .rooms { position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; width: min(320px, 90vw); transform: translateX(-105%); transition: transform .22s ease; box-shadow: 20px 0 50px rgba(0,0,0,.5); }
+  .rooms.open { transform: none; }
+  .feed { padding: 8px 12px 4px; }
+  .msg { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+  .av, .avatar { width: 36px; height: 36px; }
+  .ask-ai .lbl { display: none; }
+  .ask-ai { padding: 0; width: 40px; justify-content: center; }
+  .here-chip span.w { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Modal + toast ---------- */
+.modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(2,4,10,.72); }
+.modal-card { width: min(380px, 100%); max-height: 100%; overflow-y: auto; padding: 24px 22px 20px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.6); position: relative; }
+.modal-card .x { position: absolute; top: 10px; right: 10px; }
+.modal-card h2 { margin: 12px 0 0; font: 700 22px var(--head); overflow-wrap: anywhere; }
+.modal-card .un { color: var(--muted); margin-bottom: 12px; }
+.modal-card .bio { margin: 10px 0; padding: 12px; border-radius: 12px; background: var(--ink); color: var(--text); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.modal-card .where { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.modal-card .where.on { color: var(--ok); }
+.modal-card .note { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(139,123,255,.1); color: #c9c1ff; font-size: 13px; }
+.toasts { position: fixed; z-index: 80; left: 50%; bottom: calc(24px + var(--safe-b)); transform: translateX(-50%); display: grid; gap: 8px; width: min(420px, 92vw); pointer-events: none; }
+.toast { padding: 11px 16px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5); font-size: 14px; animation: rise .2s ease-out; }
+.toast.error { border-color: rgba(255,122,144,.5); }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } }
+
+.setup-box { max-width: 480px; margin: 12vh auto 0; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.setup-box h2 { margin: 0 0 8px; font: 600 20px var(--head); }
+.setup-box p { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="ai-orb" style="--s:72px" aria-label="Loading"></div></div>
+
+<!-- ============ LOGIN ============ -->
+<main id="login" class="screen" hidden>
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="" width="46" height="46">
+      <h1 id="login-title">ChatWorld<span class="chip-ai">AI</span></h1>
+    </div>
+    <p class="login-lead">Group chat with everyone, and one smart AI.</p>
+    <p class="login-sub">Log in with your ChatWorld username and password. There is no new account to make.</p>
+    <form id="login-form" novalidate>
+      <label class="field"><span>ChatWorld username</span>
+        <input id="login-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>
+      <label class="field"><span>Password</span>
+        <input id="login-pass" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button id="login-btn" class="btn-main" type="submit">Log in</button>
+    </form>
+    <p class="login-foot">New here? <a id="cw-signup" href="#" target="_blank" rel="noopener">Make your free ChatWorld account</a>, then come back and log in.</p>
+    <ul class="how">
+      <li><span aria-hidden="true">🌌</span><span><b>Rooms, not private chats.</b> Everyone talks together in the open.</span></li>
+      <li><span aria-hidden="true">✨</span><span><b>One AI joins the conversation.</b> Mention it to ask something, and the whole room sees the answer.</span></li>
+    </ul>
+  </section>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="app" hidden>
+  <aside id="rooms" class="rooms" aria-label="Rooms">
+    <div class="panel-head">
+      <div class="brand"><img src="data:image/png;base64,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" alt="" width="34" height="34"><h1>ChatWorld<span class="chip-ai">AI</span></h1></div>
+    </div>
+    <h2 class="panel-title">ROOMS</h2>
+    <div class="scroll"><nav id="room-list" class="room-list"></nav></div>
+    <div class="me-bar">
+      <div id="me-avatar"></div>
+      <div class="who"><b id="me-name"></b><a id="cw-link" href="#" target="_blank" rel="noopener">Open ChatWorld</a></div>
+      <button id="logout" class="link-btn" type="button">Log out</button>
+    </div>
+  </aside>
+
+  <main class="chat" id="chat">
+    <header class="chat-head">
+      <button id="open-rooms" class="icon-btn only-narrow-rooms" type="button" aria-label="Show rooms" style="display:none">☰</button>
+      <div class="t"><b id="room-title"></b><small id="room-desc"></small></div>
+      <span class="here-chip" title="People in this room right now"><i></i><span id="here-n">0</span><span class="w">here</span></span>
+      <button id="open-people" class="icon-btn only-narrow" type="button" aria-label="Show people">👥</button>
+    </header>
+    <div id="feed" class="feed" aria-live="polite"><div id="feed-inner" class="feed-inner"></div></div>
+    <button id="new-pill" class="new-pill" type="button" hidden>New messages ↓</button>
+    <div class="composer">
+      <div class="composer-in">
+        <div id="thinking" class="thinking" hidden><div class="ai-orb"></div><span><span id="think-name">ChatWorld AI</span> is thinking <span class="dots"><span></span><span></span><span></span></span></span></div>
+        <form id="compose" class="compose-row" autocomplete="off">
+          <textarea id="compose-text" rows="1" maxlength="500" placeholder="Message the room…" aria-label="Message"></textarea>
+          <button id="ask-ai" class="ask-ai" type="button" title="Mention the AI in your message"><span class="ai-orb" style="--s:18px;animation:none"></span><span class="lbl">Ask AI</span></button>
+          <button id="send" class="send" type="submit" aria-label="Send">➤</button>
+        </form>
+        <div class="compose-note"><span>Group chat only. There are no private messages on ChatWorldAI.</span><span id="count" class="count"></span></div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="people" class="people" aria-label="People">
+    <div class="panel-head" style="justify-content:space-between"><h2 class="panel-title" style="padding:0;margin:0">PEOPLE</h2><button id="close-people" class="icon-btn only-narrow" type="button" aria-label="Close">✕</button></div>
+    <div class="scroll">
+      <div class="ai-card"><div id="ai-orb" class="ai-orb off"></div><div><b id="ai-name">ChatWorld AI</b><small id="ai-state"></small></div></div>
+      <p id="ai-note" class="muted ai-note">A small built-in program. It only knows certain things, can be wrong, and says so when it does not know. Say @AI help.</p>
+      <button id="ai-toggle" class="btn ai-toggle" type="button" hidden></button>
+      <h3 class="panel-title">IN THIS ROOM <span id="in-room-n" class="people-count"></span></h3>
+      <div id="in-room"></div>
+      <h3 class="panel-title">EVERYONE <span id="all-n" class="people-count"></span></h3>
+      <div class="search"><input id="people-search" type="search" placeholder="Find someone…" aria-label="Find someone" autocomplete="off"></div>
+      <div id="all-people"></div>
+      <p class="nopm">You can look at anyone's profile here, but chatting happens in the rooms. There are no private messages.</p>
+    </div>
+  </aside>
+</div>
+<div id="backdrop" class="backdrop" hidden></div>
+<div id="modal" class="modal" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ChatWorld AI brain: a small, honest, built-in program. No servers, no keys, no internet.
+   Same message in -> same answer out, so everybody in a room sees the same reply. */
+(function (root) {
+'use strict';
+
+// ---------- tiny helpers ----------
+function hash(str) {
+  let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h1 ^ h2) >>> 0;
+}
+function rngFrom(seed) { let a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const pick = (arr, r) => arr[Math.floor(r() * arr.length) % arr.length];
+const has = (q, re) => re.test(q);
+function fmtNum(n) {
+  if (!isFinite(n)) return String(n);
+  if (Number.isInteger(n) && Math.abs(n) < 1e15) return n.toLocaleString('en-US');
+  const r = parseFloat(n.toPrecision(12));
+  if (Math.abs(r) >= 1e15 || (r !== 0 && Math.abs(r) < 1e-6)) return r.toExponential(6);
+  return r.toLocaleString('en-US', { maximumFractionDigits: 10 });
+}
+
+// ---------- maths ----------
+function tokenize(s) {
+  const t = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === ' ') { i++; continue; }
+    if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++; const v = s.slice(i, j); if ((v.match(/\./g) || []).length > 1 || v === '.') throw new Error('bad number'); t.push({ k: 'n', v: parseFloat(v) }); i = j; continue; }
+    if (c === 'x') { t.push({ k: 'x' }); i++; continue; }
+    if ('+-*/^%()!'.includes(c)) { t.push({ k: c }); i++; continue; }
+    throw new Error('bad char');
+  }
+  return t;
+}
+function evalExpr(src, xval) {
+  const t = tokenize(src); let p = 0;
+  const peek = () => (p < t.length ? t[p].k : null);
+  function expr() { let v = term(); while (peek() === '+' || peek() === '-') { const o = t[p++].k; const r = term(); v = o === '+' ? v + r : v - r; } return v; }
+  function term() {
+    let v = unary();
+    for (;;) {
+      const k = peek();
+      if (k === '*' || k === '/' || k === '%') { p++; const r = unary(); if ((k === '/' || k === '%') && r === 0) throw new Error('div0'); v = k === '*' ? v * r : k === '/' ? v / r : v % r; }
+      else if (k === 'x' || k === '(') { v = v * unary(); }       // 2x and 3(4+1)
+      else break;
+    }
+    return v;
+  }
+  function unary() { if (peek() === '-') { p++; return -unary(); } if (peek() === '+') { p++; return unary(); } return power(); }
+  function power() { const b = post(); if (peek() === '^') { p++; const e = unary(); const r = Math.pow(b, e); return r; } return b; }
+  function post() { let v = prim(); while (peek() === '!') { p++; if (v < 0 || !Number.isInteger(v) || v > 170) throw new Error('fact'); let f = 1; for (let i = 2; i <= v; i++) f *= i; v = f; } return v; }
+  function prim() {
+    const tk = t[p]; if (!tk) throw new Error('end');
+    if (tk.k === 'n') { p++; return tk.v; }
+    if (tk.k === 'x') { if (xval === undefined) throw new Error('var'); p++; return xval; }
+    if (tk.k === '(') { p++; const v = expr(); if (peek() !== ')') throw new Error('paren'); p++; return v; }
+    throw new Error('syntax');
+  }
+  const v = expr(); if (p !== t.length) throw new Error('syntax'); return v;
+}
+function wordsToSymbols(q) {
+  return q.replace(/(\d),(\d{3})/g, '$1$2').replace(/\bto the power of\b/g, '^').replace(/\bsquared\b/g, '^2').replace(/\bcubed\b/g, '^3')
+    .replace(/\b(plus|and)\b(?=\s*[\d(])/g, '+').replace(/\bminus\b/g, '-').replace(/\b(times|multiplied by|lots of)\b/g, '*')
+    .replace(/\b(divided by|over)\b/g, '/').replace(/\bmod(ulo)?\b/g, '%').replace(/÷/g, '/').replace(/[×·]/g, '*').replace(/−/g, '-');
+}
+const LEAD = /^(?:please\s+)?(?:what(?:'s|s| is| are)|calculate|calc|compute|how much is|work out|evaluate|solve|find|tell me)?\s*(?:the (?:answer|result) (?:to|of) )?/;
+function mathReply(q0, forChime) {
+  let q = q0.trim();
+  const fm = q.match(/^(?:what(?:'s|s| is)\s+)?(\d{1,3})\s*!+$/); if (fm) q = fm[1] + '!'; else q = q.replace(/[?!.]+$/g, '').trim();
+  const hadLead = /^(please\s+)?(what('s|s| is| are)|calculate|calc|compute|how much is|work out|evaluate|solve)\b/.test(q) || /=\s*\??$/.test(q);
+  if (forChime && !hadLead) return null;
+  // percent of
+  let m = q.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*of\s*(\d[\d,]*(?:\.\d+)?)/);
+  if (m) { const a = parseFloat(m[1]), b = parseFloat(m[2].replace(/,/g, '')); return a + '% of ' + fmtNum(b) + ' is ' + fmtNum(a * b / 100) + '.'; }
+  m = q.match(/(\d[\d,]*(?:\.\d+)?)\s*is what (?:percent|%)\s*of\s*(\d[\d,]*(?:\.\d+)?)/);
+  if (m) { const a = parseFloat(m[1].replace(/,/g, '')), b = parseFloat(m[2].replace(/,/g, '')); if (b === 0) return 'I cannot work out a percentage of zero.'; return fmtNum(a) + ' is ' + fmtNum(a / b * 100) + '% of ' + fmtNum(b) + '.'; }
+  m = q.match(/(square|cube) root of (\d+(?:\.\d+)?)/) || q.match(/\b(sqrt|cbrt)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/);
+  if (m) { const cube = /cube|cbrt/.test(m[1]); const n = parseFloat(m[2]); const r = cube ? Math.cbrt(n) : Math.sqrt(n); return (cube ? 'The cube root of ' : 'The square root of ') + fmtNum(n) + ' is ' + fmtNum(r) + (Number.isInteger(r) ? '.' : ' (rounded).'); }
+  m = q.match(/(\d+)\s*factorial/); if (m) q = m[1] + '!';
+  // equation with x
+  if (/=/.test(q) && /x/.test(q) && !forChime) {
+    const eq = wordsToSymbols(q.replace(LEAD, '').replace(/\s+/g, '')).split('=');
+    if (eq.length === 2 && eq[0] && eq[1]) {
+      try {
+        const f = (x) => evalExpr(eq[0], x) - evalExpr(eq[1], x);
+        const f0 = f(0), f1 = f(1), f2 = f(2);
+        if (Math.abs(f2 - 2 * f1 + f0) > 1e-9) return 'I can only solve simple equations where x is not squared or multiplied by itself. Try something like: solve 3x + 5 = 20';
+        const slope = f1 - f0; if (Math.abs(slope) < 1e-12) return Math.abs(f0) < 1e-9 ? 'That is true for every x, so there is no single answer.' : 'No value of x makes that true.';
+        const xv = -f0 / slope; return 'x = ' + fmtNum(xv) + '\nCheck: put x = ' + fmtNum(xv) + ' back in and both sides give ' + fmtNum(evalExpr(eq[0], xv)) + '.';
+      } catch (e) { /* fall through */ }
+    }
+  }
+  let s = wordsToSymbols(q.replace(LEAD, '').replace(/=\s*\??$/, ''));
+  if (!/[a-wyz]/.test(s)) s = s.replace(/(\d)\s*x\s*(?=[\d(])/g, '$1*');
+  s = s.replace(/\s+/g, '');
+  if (!s || !/[0-9]/.test(s) || !/^[0-9.+\-*\/^%()!]+$/.test(s)) return null;
+  if (!/[+\-*\/^%!]/.test(s.replace(/^-/, ''))) return null;           // just a number
+  if (s.length > 120) return 'That is a bit long for me. Try a shorter sum.';
+  try {
+    const v = evalExpr(s);
+    if (!isFinite(v)) return 'That number is too big for me to show.';
+    return fmtNum(v) + (/[+\-*\/^%]/.test(s.replace(/^-/, '')) && s.length > 3 ? '' : '');
+  } catch (e) {
+    if (e.message === 'div0') return 'That one divides by zero, and nothing can do that. There is no answer.';
+    if (e.message === 'fact') return 'I can only do factorials of whole numbers from 0 to 170.';
+    return forChime ? null : 'I could not read that as a sum. Try something like 12*7+3, (4+5)^2 or 15% of 80.';
+  }
+}
+function nums(q) { return (q.replace(/(\d),(\d{3})/g, '$1$2').match(/-?\d+(?:\.\d+)?/g) || []).map(Number); }
+function numberReply(q) {
+  let m;
+  if ((m = q.match(/\bis\s+(\d+)\s+(?:a\s+)?prime\b/))) {
+    const n = +m[1]; if (n > 1e12) return 'That is too big for me to check.';
+    if (n < 2) return n + ' is not prime (primes start at 2).';
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) return fmtNum(n) + ' is not prime. It divides by ' + i + ' (' + i + ' × ' + fmtNum(n / i) + ').';
+    return fmtNum(n) + ' is prime.';
+  }
+  if ((m = q.match(/prime factors? of\s+(\d+)/))) {
+    let n = +m[1]; if (n < 2 || n > 1e12) return 'Give me a whole number from 2 to 1,000,000,000,000.';
+    const f = []; const orig = n; for (let i = 2; i * i <= n; i++) while (n % i === 0) { f.push(i); n /= i; } if (n > 1) f.push(n);
+    return fmtNum(orig) + ' = ' + f.join(' × ') + (f.length === 1 ? ' (it is prime)' : '');
+  }
+  if ((m = q.match(/factors? of\s+(\d+)/))) {
+    const n = +m[1]; if (n < 1 || n > 1e9) return 'Give me a whole number from 1 to 1,000,000,000.';
+    const lo = [], hi = []; for (let i = 1; i * i <= n; i++) if (n % i === 0) { lo.push(i); if (i * i !== n) hi.unshift(n / i); }
+    return 'Factors of ' + n + ': ' + lo.concat(hi).join(', ');
+  }
+  if ((m = q.match(/\b(gcd|hcf|highest common factor|greatest common (?:divisor|factor)|lcm|lowest common multiple|least common multiple)\b.*?(\d+)\D+(\d+)/))) {
+    let a = +m[2], b = +m[3]; if (!a || !b || a > 1e9 || b > 1e9) return 'Give me two whole numbers from 1 to 1,000,000,000.';
+    let x = a, y = b; while (y) { [x, y] = [y, x % y]; }
+    return /lcm|multiple/.test(m[1]) ? 'The lowest common multiple of ' + a + ' and ' + b + ' is ' + fmtNum(a / x * b) + '.' : 'The highest common factor of ' + a + ' and ' + b + ' is ' + x + '.';
+  }
+  if (/\b(mean|average|median|mode|range|stats)\b/.test(q) && nums(q).length >= 2) {
+    const a = nums(q); const s = a.slice().sort((x, y) => x - y); const n = s.length;
+    const mean = a.reduce((x, y) => x + y, 0) / n, med = n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+    const cnt = new Map(); a.forEach((v) => cnt.set(v, (cnt.get(v) || 0) + 1)); const top = Math.max(...cnt.values());
+    const modes = top === 1 ? 'no mode (every number appears once)' : [...cnt].filter((e) => e[1] === top).map((e) => e[0]).join(', ');
+    const range = s[n - 1] - s[0];
+    const parts = { mean: 'Mean (average): ' + fmtNum(mean), median: 'Median (middle): ' + fmtNum(med), mode: 'Mode (most common): ' + modes, range: 'Range (biggest − smallest): ' + fmtNum(range) };
+    const want = /\baverage\b/.test(q) ? 'mean' : (q.match(/\b(mean|median|mode|range)\b/) || [])[1];
+    return (want ? parts[want] : [parts.mean, parts.median, parts.mode, parts.range].join('\n')) + '\n(Numbers I read: ' + a.join(', ') + ')';
+  }
+  return null;
+}
+
+// ---------- unit conversion ----------
+const U = {};
+function addU(dim, names, f) { names.split('|').forEach((n) => { U[n] = { dim, f }; }); }
+addU('length', 'mm|millimeter|millimeters|millimetre|millimetres', 0.001); addU('length', 'cm|centimeter|centimeters|centimetre|centimetres', 0.01);
+addU('length', 'm|meter|meters|metre|metres', 1); addU('length', 'km|kilometer|kilometers|kilometre|kilometres', 1000);
+addU('length', 'in|inch|inches', 0.0254); addU('length', 'ft|foot|feet', 0.3048); addU('length', 'yd|yard|yards', 0.9144); addU('length', 'mi|mile|miles', 1609.344);
+addU('mass', 'mg|milligram|milligrams', 1e-6); addU('mass', 'g|gram|grams', 0.001); addU('mass', 'kg|kilogram|kilograms|kilo|kilos', 1); addU('mass', 'lb|lbs|pound|pounds', 0.45359237); addU('mass', 'oz|ounce|ounces', 0.028349523125); addU('mass', 'tonne|tonnes', 1000);
+addU('volume', 'ml|millilitre|millilitres|milliliter|milliliters', 0.001); addU('volume', 'l|litre|litres|liter|liters', 1); addU('volume', 'gal|gallon|gallons', 3.785411784); addU('volume', 'cup|cups', 0.2365882365); addU('volume', 'floz|fl oz', 0.0295735295625);
+addU('speed', 'm/s|mps', 1); addU('speed', 'km/h|kmh|kph|kmph', 1 / 3.6); addU('speed', 'mph', 0.44704);
+addU('time', 'sec|secs|second|seconds', 1); addU('time', 'min|mins|minute|minutes', 60); addU('time', 'hr|hrs|hour|hours', 3600); addU('time', 'day|days', 86400); addU('time', 'week|weeks', 604800);
+['c|celsius|centigrade', 'f|fahrenheit', 'kelvin|k'].forEach((n, i) => n.split('|').forEach((x) => { U[x] = { dim: 'temp', t: ['c', 'f', 'k'][i] }; }));
+const UNIT_LABEL = { length: '', mass: '', volume: '', speed: '', time: '', temp: '' };
+function toTemp(v, from, to) { let c = from === 'c' ? v : from === 'f' ? (v - 32) * 5 / 9 : v - 273.15; return to === 'c' ? c : to === 'f' ? c * 9 / 5 + 32 : c + 273.15; }
+const cleanUnit = (u) => u.replace(/°/g, '').replace(/\s+/g, ' ').trim().replace(/^degrees?\s+/, '').replace(/^(?:us|imperial)\s+/, '');
+function convReply(q) {
+  let m = q.match(/(-?\d+(?:\.\d+)?)\s*°?\s*(?:degrees?\s+)?([a-z/ ]{1,22}?)\s+(?:to|in|into|as)\s+°?\s*(?:degrees?\s+)?([a-z/ ]{1,22}?)\s*$/);
+  let val, a, b;
+  if (m) { val = parseFloat(m[1]); a = cleanUnit(m[2]); b = cleanUnit(m[3]); }
+  else if ((m = q.match(/how many ([a-z/ ]{1,22}?) (?:are |is )?in (?:a |an |one |1 )?([a-z/ ]{1,22}?)$/))) { val = 1; b = cleanUnit(m[1]); a = cleanUnit(m[2]); }
+  else return null;
+  a = a.replace(/^convert\s+/, ''); const ua = U[a], ub = U[b];
+  if (!ua || !ub) return null;
+  if (ua.dim !== ub.dim) return 'I cannot turn ' + a + ' into ' + b + ', because they measure different things.';
+  let r; if (ua.dim === 'temp') r = toTemp(val, ua.t, ub.t); else r = val * ua.f / ub.f;
+  const pretty = (u) => (ua.dim === 'temp' ? { c: '°C', f: '°F', k: ' K' }[U[u].t] : ' ' + u);
+  return fmtNum(val) + pretty(a) + ' = ' + fmtNum(r) + pretty(b) + (/gal|cup|floz/.test(a + b) ? '  (US measures)' : '') + (Number.isInteger(r) ? '' : '  (rounded)');
+}
+
+// ---------- things I know (written by hand, kept short and checked) ----------
+const JOKES = [
+  'Why did the scarecrow win an award? He was outstanding in his field.',
+  'What do you call a fish with no eyes? A fsh.',
+  'Why can\'t a bicycle stand up by itself? It\'s two tired.',
+  'What do you call cheese that isn\'t yours? Nacho cheese.',
+  'Why did the math book look sad? It had too many problems.',
+  'What do you call a sleeping dinosaur? A dino-snore.',
+  'Why don\'t eggs tell jokes? They\'d crack each other up.',
+  'What did the ocean say to the beach? Nothing, it just waved.',
+  'Why did the computer go to the doctor? It had a virus.',
+  'What do you call a bear with no teeth? A gummy bear.',
+  'Why did the cookie go to the doctor? It felt crummy.',
+  'What has ears but cannot hear? A cornfield.',
+  'Why was the stadium so cool? It was full of fans.',
+  'What did one wall say to the other? "I\'ll meet you at the corner."',
+  'How does the moon cut its hair? Eclipse it.',
+  'Why did the tomato turn red? It saw the salad dressing.',
+  'What do you call a dog that does magic? A labracadabrador.',
+  'Why do bees have sticky hair? They use honeycombs.',
+  'What is a ghost\'s favourite fruit? Boo-berries.',
+  'Why did the kid bring a ladder to school? He wanted to go to high school.',
+  'What kind of tree fits in your hand? A palm tree.',
+  'Why are fish so smart? They live in schools.',
+  'What do you call a factory that makes okay products? A satisfactory.',
+  'Why did the football coach go to the bank? To get his quarter back.',
+  'What do elves learn in school? The elf-abet.',
+  'I told my computer I needed a break. Now it won\'t stop sending me Kit-Kat ads.',
+  'What is orange and sounds like a parrot? A carrot.',
+  'Why did the bike get a note from the teacher? It kept falling behind.',
+  'What do you call two birds in love? Tweet-hearts.',
+  'Why can\'t you trust stairs? They\'re always up to something.'
+];
+const FACTS = [
+  'Honey almost never spoils. Archaeologists have found edible honey in ancient Egyptian tombs.',
+  'Octopuses have three hearts.',
+  'Bananas are berries, but strawberries are not.',
+  'A day on Venus is longer than a year on Venus.',
+  'Sharks are older than trees. Sharks have been around for over 400 million years, and trees for about 350 million.',
+  'Wombats make cube-shaped droppings.',
+  'Light from the Sun takes about 8 minutes to reach Earth.',
+  'An adult human has 206 bones.',
+  'Australia is wider than the Moon. The Moon is about 3,474 km across, and Australia is around 4,000 km from east to west.',
+  'Sea otters sometimes hold hands while they sleep so they do not drift apart.',
+  'Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.',
+  'Tardigrades, tiny animals also called water bears, can survive in outer space.',
+  'A group of flamingos is called a flamboyance.',
+  'Koalas have fingerprints that look a lot like human ones.',
+  'Venus spins the opposite way to most planets, so the Sun rises in the west there.',
+  'Your heart beats around 100,000 times a day.',
+  'Lightning can be about five times hotter than the surface of the Sun.',
+  'Mount Everest is about 8,849 metres above sea level.',
+  'Octopuses, squids and cuttlefish have blue blood.',
+  'The Eiffel Tower can be about 15 cm taller in summer, because heat makes the metal expand.',
+  'There are more stars in the universe than grains of sand on all of Earth\'s beaches, by most scientists\' estimates.',
+  'A bolt of lightning is not the same as thunder. Lightning is the flash, and thunder is the sound it makes.',
+  'Earth is about 4.5 billion years old.',
+  'Butterflies taste with their feet.',
+  'The Pacific Ocean is the biggest ocean, and it covers about a third of Earth\'s surface.',
+  'Adult humans have fewer bones than babies. Babies are born with around 300 that join together as they grow.',
+  'Polar bears have black skin under their white-looking fur.',
+  'Scotland\'s national animal is the unicorn.',
+  'The Great Barrier Reef is the largest coral reef system in the world and can be seen from space.',
+  'Giraffes have the same number of neck bones as humans: seven.'
+];
+const TRIVIA = [
+  ['What is the capital city of Australia?', ['canberra'], 'Canberra, not Sydney or Melbourne.'],
+  ['Which planet is the biggest in our solar system?', ['jupiter'], 'Jupiter is bigger than all the other planets put together.'],
+  ['How many continents are there?', ['7', 'seven'], 'Africa, Antarctica, Asia, Australia/Oceania, Europe, North America and South America.'],
+  ['What is the fastest land animal?', ['cheetah'], 'A cheetah can reach around 100 km/h in short bursts.'],
+  ['What is the biggest ocean?', ['pacific'], 'The Pacific Ocean.'],
+  ['What is the chemical symbol for gold?', ['au'], 'Au, from the Latin word aurum.'],
+  ['Who painted the Mona Lisa?', ['leonardo', 'da vinci', 'davinci'], 'Leonardo da Vinci.'],
+  ['How many sides does a hexagon have?', ['6', 'six'], 'Six.'],
+  ['What is the smallest prime number?', ['2', 'two'], 'Two, and it is the only even prime.'],
+  ['At sea level, at what temperature in degrees Celsius does water boil?', ['100', 'one hundred'], '100 °C.'],
+  ['What is the largest mammal?', ['blue whale', 'blue'], 'The blue whale.'],
+  ['What is the hardest natural substance?', ['diamond'], 'Diamond.'],
+  ['Which planet is called the Red Planet?', ['mars'], 'Mars, because of its rusty red dust.'],
+  ['How many days are in a leap year?', ['366'], '366.'],
+  ['What is the square root of 144?', ['12', 'twelve'], '12, because 12 × 12 = 144.'],
+  ['Which gas do plants take in from the air to make food?', ['carbon dioxide', 'co2'], 'Carbon dioxide.'],
+  ['How many legs does a spider have?', ['8', 'eight'], 'Eight. Insects have six.'],
+  ['What is the capital of Japan?', ['tokyo'], 'Tokyo.'],
+  ['What is the capital of France?', ['paris'], 'Paris.'],
+  ['In what year did World War II end?', ['1945'], '1945.'],
+  ['What is the tallest animal in the world?', ['giraffe'], 'The giraffe.'],
+  ['What do bees make?', ['honey'], 'Honey.'],
+  ['How many players from one team are on the field in a soccer match?', ['11', 'eleven'], 'Eleven.'],
+  ['What is the currency of Japan?', ['yen'], 'The yen.'],
+  ['Which organ pumps blood around your body?', ['heart'], 'The heart.'],
+  ['What is the name of our galaxy?', ['milky way'], 'The Milky Way.'],
+  ['What is 7 × 8?', ['56', 'fifty six', 'fifty-six'], '56.'],
+  ['What is 15% of 200?', ['30', 'thirty'], '30.'],
+  ['At what temperature in degrees Fahrenheit does water freeze?', ['32', 'thirty two', 'thirty-two'], '32 °F, which is 0 °C.'],
+  ['What is the capital of Canada?', ['ottawa'], 'Ottawa.'],
+  ['What is the closest star to Earth?', ['sun', 'the sun'], 'The Sun.'],
+  ['How many minutes are in a day?', ['1440', '1,440'], '1,440 (24 × 60).'],
+  ['What is the main language spoken in Brazil?', ['portuguese'], 'Portuguese.'],
+  ['What is the largest planet\'s famous storm called, the Great ___ Spot?', ['red'], 'The Great Red Spot, on Jupiter.']
+];
+const RIDDLES = [
+  ['What has keys but cannot open locks?', ['piano', 'keyboard'], 'A piano (or a keyboard).'],
+  ['What gets wetter the more it dries?', ['towel'], 'A towel.'],
+  ['What has hands but cannot clap?', ['clock', 'watch'], 'A clock.'],
+  ['I speak without a mouth and hear without ears. What am I?', ['echo'], 'An echo.'],
+  ['What can you catch but not throw?', ['cold'], 'A cold.'],
+  ['What has a neck but no head?', ['bottle'], 'A bottle.'],
+  ['The more of me you take, the more you leave behind. What am I?', ['footstep', 'footsteps', 'steps'], 'Footsteps.'],
+  ['What has an eye but cannot see?', ['needle'], 'A needle.'],
+  ['What has many teeth but cannot bite?', ['comb'], 'A comb.'],
+  ['What has a head and a tail but no body?', ['coin'], 'A coin.'],
+  ['What begins with T, ends with T, and has T in it?', ['teapot'], 'A teapot.'],
+  ['What building has the most stories?', ['library'], 'A library.'],
+  ['What goes up but never comes back down?', ['age'], 'Your age.'],
+  ['What can run but never walks, has a mouth but never talks?', ['river'], 'A river.'],
+  ['What travels all around the world but stays in a corner?', ['stamp'], 'A stamp.']
+];
+const WYR = [
+  'Would you rather be able to fly, or be able to breathe underwater?',
+  'Would you rather have a pet dragon, or a pet unicorn?',
+  'Would you rather never have homework again, or never have exams again?',
+  'Would you rather live on the Moon, or live under the sea?',
+  'Would you rather always have to hop, or always have to skip?',
+  'Would you rather be able to talk to animals, or speak every human language?',
+  'Would you rather have pizza for every meal, or never eat pizza again?',
+  'Would you rather be invisible, or be able to read minds?',
+  'Would you rather have a rewind button, or a pause button for your life?',
+  'Would you rather explore deep space, or the deep ocean?',
+  'Would you rather be super fast, or super strong?',
+  'Would you rather have a treehouse, or a secret underground base?'
+];
+const EIGHTBALL = ['It is certain.', 'Without a doubt.', 'Yes, definitely.', 'Most likely.', 'Signs point to yes.', 'Reply hazy, try again.', 'Ask again later.', 'Better not tell you now.', 'I cannot predict that.', 'Do not count on it.', 'My answer is no.', 'Very doubtful.'];
+const CAPITALS = { 'australia': 'Canberra', 'new zealand': 'Wellington', 'usa': 'Washington, D.C.', 'united states': 'Washington, D.C.', 'america': 'Washington, D.C.', 'canada': 'Ottawa', 'uk': 'London', 'united kingdom': 'London', 'england': 'London', 'ireland': 'Dublin', 'france': 'Paris', 'germany': 'Berlin', 'italy': 'Rome', 'spain': 'Madrid', 'portugal': 'Lisbon', 'netherlands': 'Amsterdam', 'belgium': 'Brussels', 'switzerland': 'Bern', 'austria': 'Vienna', 'sweden': 'Stockholm', 'norway': 'Oslo', 'denmark': 'Copenhagen', 'finland': 'Helsinki', 'iceland': 'Reykjavik', 'poland': 'Warsaw', 'czech republic': 'Prague', 'czechia': 'Prague', 'hungary': 'Budapest', 'greece': 'Athens', 'turkey': 'Ankara', 'russia': 'Moscow', 'ukraine': 'Kyiv', 'egypt': 'Cairo', 'south africa': 'Pretoria (the executive capital). South Africa has three capitals: Pretoria, Cape Town and Bloemfontein', 'nigeria': 'Abuja', 'kenya': 'Nairobi', 'ethiopia': 'Addis Ababa', 'morocco': 'Rabat', 'ghana': 'Accra', 'china': 'Beijing', 'japan': 'Tokyo', 'south korea': 'Seoul', 'india': 'New Delhi', 'pakistan': 'Islamabad', 'bangladesh': 'Dhaka', 'indonesia': 'Jakarta', 'philippines': 'Manila', 'vietnam': 'Hanoi', 'thailand': 'Bangkok', 'malaysia': 'Kuala Lumpur', 'singapore': 'Singapore', 'saudi arabia': 'Riyadh', 'iran': 'Tehran', 'iraq': 'Baghdad', 'mexico': 'Mexico City', 'brazil': 'Brasília', 'argentina': 'Buenos Aires', 'chile': 'Santiago', 'peru': 'Lima', 'colombia': 'Bogotá', 'cuba': 'Havana', 'fiji': 'Suva', 'papua new guinea': 'Port Moresby', 'samoa': 'Apia' };
+const QUICK = [
+  [/speed of light/, 'Light travels at about 299,792 kilometres per second (roughly 300,000 km/s).'],
+  [/(how far|distance).*\bmoon\b|\bmoon\b.*(how far|distance)/, 'The Moon is about 384,400 km from Earth on average.'],
+  [/(how far|distance).*\bsun\b|\bsun\b.*(how far|distance)/, 'The Sun is about 150 million km from Earth. Its light takes about 8 minutes to get here.'],
+  [/how old.*(universe)/, 'Scientists estimate the universe is about 13.8 billion years old.'],
+  [/how old.*(earth|planet)/, 'Earth is about 4.5 billion years old.'],
+  [/how many bones/, 'An adult human has 206 bones.'],
+  [/how many continents/, 'There are 7 continents: Africa, Antarctica, Asia, Australia/Oceania, Europe, North America and South America.'],
+  [/how many (oceans)/, 'There are 5 oceans: Pacific, Atlantic, Indian, Southern and Arctic.'],
+  [/how many planets/, 'There are 8 planets in our solar system. Pluto is classed as a dwarf planet.'],
+  [/(boiling point).*water|water.*\bboil/, 'Water boils at 100 °C (212 °F) at sea level. It boils at a lower temperature high up in the mountains.'],
+  [/(freezing point).*water|water.*\bfreez/, 'Water freezes at 0 °C (32 °F).'],
+  [/how many days.*(in a|per)\s*year|days in a year/, 'A normal year has 365 days, and a leap year has 366.'],
+  [/how many (days).*(february)|days in february/, 'February has 28 days, or 29 in a leap year.'],
+  [/how many seconds.*(day)/, 'There are 86,400 seconds in a day (24 × 60 × 60).'],
+  [/how many (minutes).*(day)/, 'There are 1,440 minutes in a day (24 × 60).'],
+  [/how many (hours).*(week)/, 'There are 168 hours in a week (7 × 24).'],
+  [/how many (weeks).*(year)/, 'There are 52 weeks in a year, plus one or two extra days.'],
+  [/biggest planet|largest planet/, 'Jupiter is the biggest planet in our solar system.'],
+  [/biggest ocean|largest ocean/, 'The Pacific Ocean is the biggest ocean.'],
+  [/(tallest|highest) mountain/, 'Mount Everest is the highest mountain above sea level, at about 8,849 metres.'],
+  [/who wrote romeo and juliet/, 'William Shakespeare wrote Romeo and Juliet.'],
+  [/who painted the mona lisa/, 'Leonardo da Vinci painted the Mona Lisa.'],
+  [/what is pi\b|value of pi\b/, 'Pi (π) is about 3.14159. It never ends and never repeats.'],
+  [/closest star/, 'The closest star to Earth is the Sun. The next closest is Proxima Centauri, about 4.2 light-years away.'],
+  [/how many (sides).*(triangle|square|pentagon|hexagon|octagon)|sides.*(triangle|square|pentagon|hexagon|octagon)/, 'Triangle 3, square 4, pentagon 5, hexagon 6, heptagon 7, octagon 8.']
+];
+const TOPICS = [
+  // maths
+  ['fractions', ['fraction', 'fractions', 'numerator', 'denominator'], 'A fraction shows part of a whole. The top number (numerator) is how many parts you have, and the bottom number (denominator) is how many equal parts make the whole. To add fractions, make the bottoms the same, then add the tops. Example: 1/4 + 2/4 = 3/4.'],
+  ['percentages', ['percentage', 'percentages', 'percent'], '"Percent" means "out of 100". To find 25% of 80: divide by 100 and multiply, so 80 × 25 ÷ 100 = 20. You can ask me directly, like "15% of 200".'],
+  ['order of operations', ['bodmas', 'pemdas', 'bidmas', 'order of operations'], 'Do sums in this order: Brackets, then Orders (powers and roots), then Division and Multiplication (left to right), then Addition and Subtraction (left to right). So 2 + 3 × 4 = 14, not 20.'],
+  ['Pythagoras\' theorem', ['pythagoras', 'pythagorean', 'hypotenuse'], 'In a right-angled triangle, a² + b² = c², where c is the longest side (the hypotenuse). Example: sides 3 and 4 give 9 + 16 = 25, so c = 5.'],
+  ['area and perimeter', ['area', 'perimeter', 'circumference'], 'Perimeter is the distance around a shape. Area is the space inside it. Rectangle: area = length × width. Triangle: area = ½ × base × height. Circle: area = π × r², circumference = 2 × π × r.'],
+  ['pi', ['pi', 'π'], 'Pi (π) is about 3.14159. It is the circumference of any circle divided by its diameter. It never ends and never repeats.'],
+  ['prime numbers', ['prime number', 'prime numbers', 'primes', 'prime'], 'A prime number has exactly two factors: 1 and itself. 2, 3, 5, 7, 11 and 13 are prime. 1 is not prime, and 2 is the only even prime. You can ask me "is 91 prime?".'],
+  ['mean, median, mode and range', ['mean median mode', 'averages'], 'Mean = add all the numbers and divide by how many there are. Median = the middle number when they are in order. Mode = the number that appears most. Range = biggest minus smallest. Try: "average of 3, 5, 10".'],
+  ['algebra', ['algebra', 'equation', 'equations', 'solve for x'], 'Algebra uses letters for numbers we do not know yet. To solve 2x + 3 = 11, do the same thing to both sides: take away 3 (2x = 8), then divide by 2 (x = 4). You can try me with "solve 2x + 3 = 11".'],
+  ['the quadratic formula', ['quadratic formula', 'quadratic', 'quadratics'], 'For ax² + bx + c = 0, the solutions are x = (−b ± √(b² − 4ac)) ÷ 2a. The part under the root, b² − 4ac, tells you how many solutions there are: positive means two, zero means one, negative means none (in real numbers).'],
+  ['angles', ['angle', 'angles'], 'A right angle is 90°. A straight line is 180°. A full turn is 360°. The angles inside a triangle add up to 180°, and the angles inside a four-sided shape add up to 360°.'],
+  ['ratios', ['ratio', 'ratios'], 'A ratio compares amounts, like 2:3. To share 20 in the ratio 2:3, add the parts (2 + 3 = 5), find one part (20 ÷ 5 = 4), then 2 parts = 8 and 3 parts = 12.'],
+  ['speed, distance and time', ['speed distance time', 'speed formula'], 'Speed = distance ÷ time. Distance = speed × time. Time = distance ÷ speed. Example: 120 km in 2 hours is 60 km/h.'],
+  ['probability', ['probability', 'chance', 'odds'], 'Probability = number of ways it can happen ÷ total number of possible outcomes. It goes from 0 (impossible) to 1 (certain). A fair coin lands heads with probability 1/2.'],
+  ['square roots and powers', ['square root', 'square roots', 'power', 'powers', 'exponent', 'exponents', 'indices'], 'A power says how many times to multiply a number by itself: 2³ = 2 × 2 × 2 = 8. A square root goes the other way: √49 = 7 because 7 × 7 = 49. Ask me "square root of 81" or "2^10".'],
+  // science
+  ['photosynthesis', ['photosynthesis'], 'Plants make their own food using light. They take in carbon dioxide from the air and water from the soil, and use energy from sunlight (caught by a green chemical called chlorophyll) to make glucose (a sugar) and oxygen. Carbon dioxide + water → glucose + oxygen.'],
+  ['respiration', ['respiration', 'cellular respiration'], 'Cells release energy from food using oxygen. Glucose + oxygen → carbon dioxide + water + energy. Plants and animals both do it.'],
+  ['gravity', ['gravity', 'gravitational'], 'Gravity is a force that pulls objects with mass towards each other. Earth\'s gravity pulls things towards its centre, which gives us weight. It also keeps the Moon in orbit around Earth and Earth in orbit around the Sun.'],
+  ['the water cycle', ['water cycle'], 'Water evaporates from oceans and lakes (the Sun heats it into vapour), rises and condenses into clouds, falls as precipitation (rain, hail or snow), then collects in rivers, lakes and oceans and starts again.'],
+  ['states of matter', ['states of matter', 'solid liquid gas', 'solids liquids and gases', 'solid liquid and gas', 'matter'], 'The three main states are solid (fixed shape), liquid (flows, takes the shape of its container) and gas (spreads out to fill space). Melting: solid → liquid. Freezing: liquid → solid. Evaporating or boiling: liquid → gas. Condensing: gas → liquid.'],
+  ['atoms', ['atom', 'atoms', 'proton', 'electron', 'neutron'], 'Everything is made of atoms. In the middle is a nucleus with protons (positive) and neutrons (no charge). Electrons (negative) move around it. The number of protons decides which element it is: 1 proton is hydrogen, 6 is carbon, 8 is oxygen.'],
+  ['cells', ['cell', 'cells', 'mitochondria', 'chloroplast'], 'Cells are the basic units of life. Animal cells have a nucleus (control centre), cytoplasm, a cell membrane and mitochondria (release energy). Plant cells also have a cell wall, chloroplasts (photosynthesis) and a large vacuole.'],
+  ['food chains', ['food chain', 'food chains', 'food web', 'producer', 'consumer', 'decomposer'], 'A food chain shows who eats what and how energy moves. It starts with a producer (a plant that makes food from sunlight), then consumers (herbivores, then carnivores). Decomposers like fungi and bacteria break down dead things and return nutrients to the soil.'],
+  ['Newton\'s laws of motion', ['newton', 'newtons', 'laws of motion', 'inertia'], '1) An object stays still or keeps moving in a straight line unless a force acts on it (inertia). 2) Force = mass × acceleration (F = ma). 3) Every action has an equal and opposite reaction.'],
+  ['the planets', ['planet', 'planets', 'solar system'], 'In order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. The first four are small and rocky. Jupiter and Saturn are gas giants, and Uranus and Neptune are ice giants. Pluto is a dwarf planet.'],
+  ['the seasons', ['season', 'seasons'], 'Seasons happen because Earth is tilted about 23.5° as it orbits the Sun. When your half of Earth tilts towards the Sun you get summer, with longer, warmer days. When it tilts away you get winter. It is not because Earth is closer or further from the Sun.'],
+  ['phases of the Moon', ['moon phases', 'phases of the moon', 'moon phase'], 'The Moon does not make its own light. It reflects sunlight. As it orbits Earth (about 29.5 days for a full cycle), we see different amounts of its sunlit half: new moon, crescent, quarter, gibbous, full, and back again.'],
+  ['day and night', ['day and night'], 'Earth spins once about every 24 hours. The side facing the Sun has day, and the side facing away has night.'],
+  ['electric circuits', ['circuit', 'circuits', 'electricity', 'current', 'voltage'], 'Electric current flows around a complete loop. A circuit needs a power source (like a battery), wires, and something to power. In a series circuit there is one path. In a parallel circuit there are several paths, so if one branch breaks the others can still work.'],
+  ['acids and bases', ['acid', 'acids', 'alkali', 'ph scale'], 'The pH scale runs from 0 to 14. Below 7 is acidic (like lemon juice), 7 is neutral (pure water), and above 7 is alkaline or basic (like soap). Never taste or touch unknown chemicals.'],
+  ['DNA', ['dna', 'genes', 'genetics'], 'DNA is a long molecule inside cells that carries the instructions for building and running a living thing. It is shaped like a twisted ladder (a double helix), and the "rungs" are made from four bases: A, T, C and G. Genes are sections of DNA.'],
+  ['evolution and natural selection', ['evolution', 'natural selection'], 'Living things in a group are all slightly different. Those with traits that help them survive and have young pass those traits on. Over many generations the group changes. That is natural selection, the main way evolution works.'],
+  ['weather and climate', ['climate', 'weather'], 'Weather is what the air is doing right now or this week (rain, wind, heat). Climate is the typical weather of a place over many years, usually 30 or more.'],
+  ['the greenhouse effect', ['greenhouse effect', 'greenhouse gas', 'greenhouse gases', 'climate change', 'global warming'], 'Gases like carbon dioxide and methane in the air trap some of the Sun\'s heat, which keeps Earth warm enough to live on. Burning fossil fuels adds more of these gases, which is warming the planet faster than natural changes would. Scientists agree on this.'],
+  ['renewable energy', ['renewable', 'renewables', 'solar power', 'wind power', 'fossil fuels'], 'Renewable energy comes from sources that do not run out, like sunlight, wind, flowing water and heat from underground. Fossil fuels (coal, oil, gas) took millions of years to form, will run out, and release carbon dioxide when burned.'],
+  ['plate tectonics', ['tectonic', 'tectonics', 'plate tectonics', 'earthquake', 'earthquakes'], 'Earth\'s outer layer is split into huge slabs called tectonic plates that move a few centimetres a year. Where they push together, pull apart or slide past each other you get earthquakes, volcanoes and mountains.'],
+  ['volcanoes', ['volcano', 'volcanoes'], 'A volcano is an opening in Earth\'s crust where molten rock (magma) can escape. Underground it is called magma, and once it erupts onto the surface it is called lava. Most volcanoes are found near the edges of tectonic plates.'],
+  ['the rock cycle', ['rock cycle', 'igneous', 'sedimentary', 'metamorphic'], 'Igneous rock forms when melted rock cools. Sedimentary rock forms when bits of rock and shells get squashed together in layers. Metamorphic rock forms when heat and pressure change existing rock. Over millions of years rocks can change from one type to another.'],
+  ['sound and light', ['sound', 'light', 'sound waves'], 'Sound is a vibration that needs something to travel through (air, water or a solid), and it moves at about 343 metres per second in air. Light needs nothing to travel through and moves about 300,000 km per second. That is why you see lightning before you hear thunder.'],
+  ['energy', ['energy', 'conservation of energy'], 'Energy cannot be created or destroyed, only changed from one form to another. A torch changes chemical energy (battery) into light and heat. The main forms are kinetic (movement), potential (stored), thermal (heat), light, sound, chemical and electrical.'],
+  // english
+  ['parts of speech', ['noun', 'nouns', 'verb', 'verbs', 'adjective', 'adjectives', 'adverb', 'adverbs', 'parts of speech'], 'A noun names a person, place or thing (dog, Paris). A verb is an action or state (run, is). An adjective describes a noun (red, tall). An adverb describes a verb, adjective or another adverb (quickly, very).'],
+  ['similes and metaphors', ['simile', 'similes', 'metaphor', 'metaphors'], 'A simile compares two things using "like" or "as": "as brave as a lion". A metaphor says one thing is another: "Time is a thief."'],
+  ['figurative language', ['personification', 'alliteration', 'onomatopoeia', 'hyperbole'], 'Personification gives human actions to non-human things ("the wind whispered"). Alliteration repeats starting sounds ("Peter Piper picked"). Onomatopoeia is a word that sounds like its meaning ("buzz", "crash"). Hyperbole is a big exaggeration ("I have told you a million times").'],
+  ['writing a PEEL paragraph', ['peel paragraph', 'peel', 'paragraph', 'paragraphs'], 'PEEL is a way to build a strong paragraph. Point: say your main idea. Evidence: give a fact or quote that backs it up. Explain: say how the evidence proves your point. Link: tie it back to the question or into the next paragraph.'],
+  ['essay structure', ['essay', 'essays', 'essay structure', 'conclusion', 'introduction'], 'An essay has an introduction (say what you will argue), body paragraphs (one main idea each, with evidence), and a conclusion (sum up your argument without adding new ideas). Planning with bullet points first makes writing much easier.'],
+  ['its and it\'s', ['its vs it\'s', 'its and it\'s', 'it\'s or its', 'its or it\'s', 'its it\'s'], '"It\'s" always means "it is" or "it has". "Its" shows that something belongs to it. "It\'s raining" but "The dog wagged its tail". Test: swap in "it is". If that works, use it\'s.'],
+  ['their, there and they\'re', ['their there they\'re', 'there their', 'their vs there', 'their or there', 'they\'re'], '"Their" shows ownership (their bags). "There" is a place or "there is" (over there). "They\'re" means "they are" (they\'re late).'],
+  ['your and you\'re', ['your vs you\'re', 'your or you\'re', 'your you\'re', 'you\'re'], '"Your" shows ownership (your book). "You\'re" means "you are" (you\'re right). Test: swap in "you are". If it works, use you\'re.'],
+  ['affect and effect', ['affect vs effect', 'affect or effect', 'affect effect', 'effect'], 'Usually, "affect" is a verb (to change something: "The rain affected our game") and "effect" is a noun (the result: "The rain had an effect"). There are rare exceptions, but this rule works most of the time.'],
+  ['apostrophes', ['apostrophe', 'apostrophes'], 'Apostrophes do two jobs. They show letters are missing (don\'t = do not) and they show ownership (the dog\'s bone). They are never used to make a plain plural: "apples", not "apple\'s".'],
+  ['commas and full stops', ['comma', 'commas', 'full stop', 'full stops', 'punctuation'], 'A full stop ends a sentence that is a statement. Commas separate items in a list, go after an opening phrase ("Later that day, we left"), and go before words like "but" or "and" that join two full sentences.'],
+  ['sentences', ['sentence', 'sentences', 'run on sentence'], 'A sentence needs a subject (who or what) and a verb (what they do), and must make complete sense on its own. "The dog barked." is a sentence. "Barking loudly at the gate" is not, because there is no subject doing it.'],
+  ['tenses', ['tense', 'tenses', 'past tense', 'present tense', 'future tense'], 'Past tense is for things that already happened (I walked). Present tense is for now (I walk). Future tense is for things that will happen (I will walk).'],
+  // humanities
+  ['the pyramids of Egypt', ['pyramid', 'pyramids', 'ancient egypt', 'pharaoh', 'pharaohs'], 'The Egyptian pyramids were built as tombs for pharaohs (kings), more than 4,000 years ago. The Great Pyramid of Giza was built around 2560 BC for the pharaoh Khufu and was the tallest human-made structure in the world for thousands of years.'],
+  ['the Roman Empire', ['roman empire', 'ancient rome', 'romans'], 'Rome started as a city, became a republic, and from 27 BC, under Augustus, an empire that spread around the Mediterranean. The western half fell in 476 AD, while the eastern half (the Byzantine Empire) lasted until 1453.'],
+  ['the world wars', ['world war 1', 'world war one', 'ww1', 'wwi', 'world war 2', 'world war two', 'ww2', 'wwii', 'world war'], 'World War I lasted from 1914 to 1918. World War II lasted from 1939 to 1945 and involved most of the world\'s countries, split into the Allies and the Axis. Both caused enormous loss of life, and historians still study how they started and ended.'],
+  ['continents and oceans', ['continents', 'oceans'], 'There are 7 continents: Africa, Antarctica, Asia, Australia/Oceania, Europe, North America and South America. There are 5 oceans: Pacific, Atlantic, Indian, Southern and Arctic.'],
+  ['latitude and longitude', ['latitude', 'longitude', 'equator', 'prime meridian'], 'Latitude lines run east–west and measure how far north or south of the equator (0°) you are, up to 90°. Longitude lines run north–south and measure how far east or west of the prime meridian (0°) you are, up to 180°. Together they give any place\'s position.'],
+  ['democracy', ['democracy', 'democratic'], 'In a democracy the people have the power. They choose their leaders by voting in elections, and everyone is meant to be treated equally under the law.']
+];
+
+// ---------- the brain ----------
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const SKILLS_HELP = 'I\'m ChatWorld AI, a small program built into this website. Here is what I can do:\n' +
+  '• Maths: "@AI 12*7+3", "15% of 80", "solve 2x+3=11", "is 91 prime?", "average of 3, 5, 10"\n' +
+  '• Converting: "@AI 10 km to miles", "100 F to C"\n' +
+  '• Dates: "@AI what day is it", "days until Christmas"\n' +
+  '• Games and fun: "@AI trivia", "riddle", "joke", "fun fact", "flip a coin", "roll 2d6", "8ball will it rain?", "pick pizza or tacos"\n' +
+  '• Homework: "@AI explain photosynthesis" (say "topics" for the list), "capital of Peru"\n' +
+  '• This site: "@AI rooms", "who is the moderator?"\n' +
+  'I only know what I was given, I can be wrong, and if I do not know something I will say so.';
+const topicAlias = [];
+TOPICS.forEach((t, i) => t[1].forEach((a) => topicAlias.push([a, i])));
+topicAlias.sort((x, y) => y[0].length - x[0].length);
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const topicRes = topicAlias.map(([a, i]) => [new RegExp('(?:^|[^a-z])' + esc(a) + '(?![a-z])'), i]);
+
+function norm(raw) {
+  let q = String(raw || '').replace(/@ai\b/gi, ' ').replace(/[“”]/g, '"').replace(/[’‘]/g, "'").toLowerCase();
+  q = q.replace(/\s+/g, ' ').replace(/^[\s,:;.!?]+|[\s,:;]+$/g, '').replace(/^-+\s+/, '').trim();
+  q = q.replace(/(?:\s|,)+(?:lol|lmao|haha+|pls|plz|please|thanks|thx|bro|mate|dude)[!. ]*$/, '');
+  const lead = q.match(/^(?:hey|hi|hello|yo|ok|okay|so|um|uh|well|bro|oi)[, ]+(.+)$/);
+  if (lead && lead[1].split(' ').length >= 2) q = lead[1];
+  return q;
+}
+function checkAnswer(q, acc) {
+  const a = q.replace(/^(my )?answer( is|:)?\s*/, '').replace(/^(it'?s|its|is|a|an|the)\s+/, '').replace(/[^a-z0-9 ']/g, ' ').replace(/\s+/g, ' ').trim();
+  const raw = a.replace(/,/g, '');
+  return acc.some((x) => { const y = x.replace(/,/g, ''); return raw === y || new RegExp('(?:^| )' + esc(y) + '(?: |$)').test(raw); });
+}
+function daysUntil(when, month, day) {
+  const t = new Date(when.getFullYear(), when.getMonth(), when.getDate());
+  let d = new Date(t.getFullYear(), month, day); if (d < t) d = new Date(t.getFullYear() + 1, month, day);
+  return Math.round((d - t) / 864e5);
+}
+
+
+// ---------- cheeky mode: a bit of sass for trivial, silly or impossible questions ----------
+const ROASTS = [
+  'Are you dumb or not? Did you skip school?',
+  'Seriously? You needed a computer program for that one?',
+  'That is so easy I am embarrassed for both of us.',
+  'Did you skip school that day? Because wow.'
+];
+const OBVIOUS = [
+  [/\bwhat colou?r is (the|a) sky\b|\bwhat colou?r is the sky\b/, 'Blue, usually.'],
+  [/\bhow many days (are )?in a week\b/, '7.'],
+  [/\bhow many months (are )?in a year\b/, '12.'],
+  [/\bhow many hours (are )?in a day\b/, '24.'],
+  [/\bhow many (fingers|toes) do (i|you|we|people|humans) have\b/, 'Ten, normally.'],
+  [/\bhow many legs does a (dog|cat|horse|cow) have\b/, 'Four.'],
+  [/\bis (the )?water wet\b/, 'Yes. Next question.'],
+  [/\bdo (dogs|dog) bark\b/, 'Yes.'],
+  [/\bdo (cats|cat) (meow|purr)\b/, 'Yes.'],
+  [/\bis (a |the )?(dog|cat|cow|horse) an animal\b/, 'Yes.'],
+  [/\bis (the )?sun (hot|bright)\b/, 'Yes.'],
+  [/\bis (the )?(ice|snow) (cold)\b/, 'Yes.'],
+  [/\bwhat comes after (the number )?(1|one)\b/, '2.'],
+  [/\bwhat colou?r is (a |the )?(banana|grass|snow)\b/, null],
+  [/\bis (the )?(earth|world) (round|flat)\b/, 'Round, more or less.'],
+  [/\bdo (birds|bird) fly\b|\bcan birds fly\b/, 'Most of them do.'],
+  [/\b(can|do) fish swim\b/, 'Yes.'],
+  [/\bis (the )?(fire|stove|oven) hot\b/, 'Yes. Do not touch it.'],
+  [/\bis (the )?night dark\b|\bis it dark at night\b/, 'Yes.'],
+  [/\bdo (i|you|we) (need|have to) (to )?(breathe|eat|drink|sleep)\b/, 'Yes.'],
+  [/\bhow many (eyes|ears|hands|arms|legs) do (i|you|we|people|humans) have\b/, 'Two, normally.'],
+  [/\bhow many (wheels) (does|do) a (car|bike|bicycle)\b/, 'A car has four and a bike has two.'],
+  [/\bwhat (is|are) (the )?(opposite|reverse) of (hot|cold|up|down|big|small|day|night)\b/, 'The other one.'],
+  [/\bwhich is (bigger|larger),? (an? )?(elephant|whale) or (an? )?(ant|mouse)\b/, 'The elephant (or the whale). Obviously.'],
+  [/\bwhat (do|does) (a )?(cow|cows) (say|go)\b/, 'Moo.'],
+  [/\bwhat (do|does) (a )?(dog|dogs) (say|go)\b/, 'Woof.'],
+  [/\bwhat (do|does) (a )?(cat|cats) (say|go)\b/, 'Meow.'],
+  [/\bwhat( day)? comes after (monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/, null],
+  [/\bwhat letter comes after (a|b|c)\b/, null]
+];
+const NEXT_DAY = { monday: 'Tuesday', tuesday: 'Wednesday', wednesday: 'Thursday', thursday: 'Friday', friday: 'Saturday', saturday: 'Sunday', sunday: 'Monday' };
+const NEXT_LETTER = { a: 'B', b: 'C', c: 'D' };
+const NUMWORDS = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+function numberWordsToDigits(q) {
+  const nw = Object.keys(NUMWORDS).join('|');
+  const re = new RegExp('^((?:what(?:\'s|s| is)\\s+)?)(' + nw + ')\\s+(plus|minus|times|divided by|multiplied by|and)\\s+(' + nw + ')\\b');
+  const m = q.match(re); if (!m) return q;
+  return q.replace(re, (all, lead, a, op, b) => lead + NUMWORDS[a] + ' ' + (op === 'and' ? 'plus' : op) + ' ' + NUMWORDS[b]);
+}
+const OBVIOUS_COLOURS = { banana: 'Yellow, when it is ripe.', grass: 'Green.', snow: 'White.' };
+const CONFUSED = [
+  'What are you even saying?',
+  'That is not a real question. Try again with actual words.',
+  'I am a program, not a mind reader. Use your words.',
+  'Wow. Try typing that again, but properly this time.',
+  'That made no sense. Did you skip school?',
+  'Are you okay? That was a very strange message.'
+];
+const DONTKNOW = ['I don\'t know.', 'I don\'t know.', 'I don\'t know.', 'No idea.', 'I don\'t know. Look it up, genius.'];
+const WHATIF = [
+  'That won\'t happen.',
+  'That\'s not going to happen.',
+  'Sure, and pigs might fly. That won\'t happen.',
+  'That won\'t happen, so I wouldn\'t worry about it.'
+];
+function trivialSum(q) {
+  let s = wordsToSymbols(q.replace(LEAD, '')).replace(/\s+/g, '').replace(/[?=.!]+$/g, '').replace(/x/g, '*');
+  const m = s.match(/^(\d{1,2})([+\-*\/])(\d{1,2})$/);
+  if (!m) return false;
+  const a = +m[1], b = +m[3];
+  const op = m[2]; if (op === '+' || op === '-') return a <= 20 && b <= 20; if (op === '*') return a <= 10 && b <= 10; return b !== 0 && a <= 100 && b <= 10 && a % b === 0;
+}
+
+function reply(rawText, ctx) {
+  ctx = ctx || {};
+  const when = ctx.when instanceof Date ? ctx.when : new Date();
+  const seed = hash((ctx.roomId || '') + ':' + (ctx.id || '') + ':ai');
+  const r = rngFrom(seed);
+  const mentioned = !!ctx.mentioned;
+  const q = numberWordsToDigits(norm(rawText));
+  const name = ctx.user ? ctx.user : '';
+  const out = (text, extra) => Object.assign({ text }, extra || {});
+  if (!q && !mentioned) return null;
+
+  // ---- chiming in without being asked: only for things I am sure I can help with ----
+  if (!mentioned) {
+    if (/@[a-z0-9_]{3,20}/i.test(rawText)) return null;                 // talking to a specific person
+    if (q.length < 6 || q.length > 160) return null;
+    if (ctx.lastBotAt && (when.getTime() - ctx.lastBotAt) < 180000) return null;   // not more than once per 3 minutes
+    let t = null, chance = 0;
+    const m = trivialSum(q) ? null : mathReply(q, true); if (m) { t = m; chance = 0.55; }
+    if (!t && /\bconvert\b|\bhow many (cm|km|mm|feet|inches|miles|metres|meters|grams|kilograms|litres|liters)\b/.test(q)) { t = convReply(q); chance = 0.5; }
+    if (!t && /\b(tell|know|got|have) (me |us )?(a |any )?joke|\bwho wants a joke\b|\bany jokes\b/.test(q)) { t = pick(JOKES, r); chance = 0.6; }
+    if (!t && /\b(i'?m|i am|im|we'?re|were|so) bored\b/.test(q)) { t = 'Bored? You could try a round of trivia (@AI trivia), a riddle (@AI riddle), "would you rather" (@AI would you rather), or ask me for a fun fact.'; chance = 0.5; }
+    if (!t && /\b(flip|toss) a coin\b/.test(q)) { t = (r() < 0.5 ? '🪙 Heads!' : '🪙 Tails!'); chance = 0.6; }
+    if (!t && /\broll (a|the) (dice|die)\b/.test(q)) { t = '🎲 I rolled a ' + (1 + Math.floor(r() * 6)) + '.'; chance = 0.6; }
+    const cap = !t && q.match(/\bwhat'?s? (?:is )?the capital (?:city )?of ([a-z ]+?)\??$/); if (cap && CAPITALS[cap[1].trim()]) { t = 'The capital of ' + cap[1].trim().replace(/\b\w/g, (c) => c.toUpperCase()) + ' is ' + CAPITALS[cap[1].trim()] + '.'; chance = 0.5; }
+    if (!t) return null;
+    if (r() > chance) return null;
+    return out(t, { chime: true });
+  }
+
+  // ---- safety first ----
+  if (/\b(kill myself|killing myself|suicide|suicidal|want to die|wanna die|end my life|self[- ]?harm|hurt myself|cut myself)\b/.test(q)) {
+    return out('I\'m only a small program, so I can\'t help with this the way a person can, but what you wrote matters. Please tell someone you trust right now, like a parent, carer, teacher or friend. If you might be in danger, call your local emergency number. In Australia you can call Lifeline on 13 11 14 or Kids Helpline on 1800 55 1800. In the US you can call or text 988.');
+  }
+
+  // ---- answers to an open question ----
+  const st = ctx.state && ctx.state.at && (when.getTime() - ctx.state.at) < 30 * 60e3 ? ctx.state : null;
+  if (st && /^(i give up|give up|skip|reveal|show( me)? the answer|what'?s the answer|what is the answer|answer\??)$/.test(q)) {
+    return out('The answer was: ' + st.answerText, { state: null });
+  }
+  if (st && /^(my )?answer\b/.test(q) || (st && q.split(' ').length <= 6 && !/\b(joke|trivia|riddle|fact|coin|dice|roll|help|topics|rooms)\b/.test(q) && !mathReply(q, false) && !numberReply(q) && !convReply(q) && !/^(hi|hello|hey|thanks|thank you|bye)\b/.test(q))) {
+    if (checkAnswer(q, st.accept)) return out('✅ Correct' + (name ? ', ' + name : '') + '! ' + st.answerText, { state: null });
+    if (st.tries >= 2) return out('Not quite. The answer was: ' + st.answerText, { state: null });
+    return out('Not quite. Have another go, or say "give up" to see the answer. (Tries left: ' + (2 - st.tries) + ')', { state: Object.assign({}, st, { tries: st.tries + 1 }) });
+  }
+
+  // ---- hello, help, who are you ----
+  if (!q) return out(pick(['Hi' + (name ? ' ' + name : '') + '! Ask me a question, or say "help" to see what I can do.', 'I\'m here! Say "help" to see what I can do.'], r));
+  if (/^(help|commands|what can you do|what do you do|what are you good at|menu|skills|how do i use you|how do i talk to you|how do i ask you.*)\??$/.test(q) || /\bwhat can you (do|help)/.test(q)) return out(SKILLS_HELP);
+  if (/^(topics|what topics|list topics|homework topics)\b/.test(q) || /\bwhat (topics|subjects) (do you|can you)/.test(q)) {
+    return out('I can explain these homework topics. Say "@AI explain ..." and the topic:\n' + TOPICS.map((t) => t[0]).join(', ') + '.');
+  }
+  if (/\b(are you|r u) (real|human|a person|a bot|an ai|a robot|alive|chatgpt|gpt|gemini|claude|siri|alexa)\b|\bwho are you\b|\bwhat are you\b|\byour name\b|\btell me about yourself\b|\bwho (are|r) u\b/.test(q)) {
+    return out('I\'m ' + (ctx.aiName || 'ChatWorld AI') + ', a small computer program built into this website. I\'m not a person, and I\'m not one of the big AI chatbots. I only know the things I was given (maths, conversions, dates, games, homework topics and help with this site). I can be wrong, and I\'ll tell you when I don\'t know.');
+  }
+  if (/\bwho (made|built|created|wrote|programmed|coded) (you|this|chatworld ?ai|the ai)\b|\bwho is your (creator|maker|developer)\b/.test(q)) {
+    return out('ChatWorldAI was made by Isaac, who also made ChatWorld. My program was written with the help of Claude, an AI made by Anthropic. I\'m not Claude, though. I\'m a much smaller, simpler program.');
+  }
+  if (/\b(are you|r u) (smart|clever|honest|always right|accurate|correct|reliable|lying)\b|\bdo you (lie|make mistakes|make things up)\b|\bcan i trust you\b|\bshould i trust you\b/.test(q)) {
+    return out('I try to be honest: I only answer from what I was given, and I say "I don\'t know" instead of guessing. But I\'m a small program, so I know a limited number of things and I can still be wrong. For anything important, check with a teacher, a book or a trusted website.');
+  }
+  if (/\b(do you|can you) (feel|think|dream|sleep|eat|have feelings)\b|\bhow are you\b|\bhow'?s it going\b|\bhow r u\b/.test(q)) {
+    return out('I\'m a program, so I don\'t have feelings, but I\'m running fine. Thanks for asking! What can I help with?');
+  }
+  if (/^(hi|hello|hey|hiya|yo|sup|wassup|wazzup|whats up|what's up|howdy|g'?day|good (morning|afternoon|evening|day))\b[!. ?]*$/.test(q) || /^(hi|hello|hey|hiya|g'?day) (there|everyone|ai|chatworld ai)\b/.test(q)) {
+    return out(pick(['Hello' + (name ? ', ' + name : '') + '! What can I help with?', 'Hi' + (name ? ' ' + name : '') + '! Say "help" if you want to see what I can do.', 'G\'day' + (name ? ', ' + name : '') + '! Ask me anything on my list, or say "help".'], r));
+  }
+  if (/\b(thanks|thank you|thx|cheers|ty)\b/.test(q) && q.length < 40) return out(pick(['You\'re welcome!', 'No worries!', 'Happy to help!'], r));
+  if (/^(bye|goodbye|see you|cya|later|goodnight|good night)\b/.test(q)) return out(pick(['See you later!', 'Bye for now!', 'Goodnight!'], r));
+  if (/\b(stupid|dumb|useless|idiot|you suck|rubbish)\b/.test(q)) return out('Fair enough, I do make mistakes and I only know a limited set of things. If I got something wrong, tell me exactly what you asked and I\'ll try again.');
+  if (/\b(do|write|finish) my (homework|essay|assignment|report)\b|\bwrite (me )?(an?|my) (essay|story|poem|report|speech)\b/.test(q)) {
+    return out('I won\'t write it for you, because you\'d miss out on learning it, and I\'m too small a program to write a good one anyway. But I can explain a topic (say "topics"), show how to structure an essay ("explain essay"), or check a sum. What are you working on?');
+  }
+
+  // ---- cheeky replies (can be switched off with ctx.sass === false) ----
+  const sass = ctx.sass !== false;
+  if (sass) {
+    if (trivialSum(q)) { const v = mathReply(q, false); return out(ROASTS[0] + '\n(It\'s ' + v + ', by the way.)'); }
+    for (const [re, txt] of OBVIOUS) { if (re.test(q)) { const c = q.match(/\b(banana|grass|snow)\b/), dd = q.match(/comes after (monday|tuesday|wednesday|thursday|friday|saturday|sunday)/), ll = q.match(/letter comes after (a|b|c)\b/); const ans = txt === null ? (dd ? NEXT_DAY[dd[1]] + '.' : ll ? NEXT_LETTER[ll[1]] + '.' : OBVIOUS_COLOURS[c && c[1]]) : txt; if (ans) return out(pick(ROASTS, r) + '\n(' + ans + ')'); } }
+    if (/^(?:what|and what) (?:if|happens if|would happen if|will happen if|would happen when)\s+(i|we|you|someone|somebody|a person)\b/.test(q)) return out(pick(WHATIF, r));
+    if (/\bif\b.*\b(then|so)\b.*\b(equals?|equal to|is|are)\b/.test(q) && q.split(' ').length >= 8 && !/\d/.test(q)) return out('I don\'t know.');
+  }
+
+  // ---- games and fun ----
+  if (/\b(flip|toss) (a |the )?coin\b|\bcoin (flip|toss)\b|\bheads or tails\b/.test(q)) return out(r() < 0.5 ? '🪙 Heads!' : '🪙 Tails!');
+  let m;
+  if ((m = q.match(/\broll\s+(?:a |an |the )?(\d{1,2})?\s*d(\d{1,4})\b/)) || /\broll (a |the )?(dice|die)\b|\bdice\b/.test(q)) {
+    const n = Math.min(20, Math.max(1, m && m[1] ? +m[1] : 1)), sides = Math.min(1000, Math.max(2, m && m[2] ? +m[2] : 6));
+    const rolls = []; for (let i = 0; i < n; i++) rolls.push(1 + Math.floor(r() * sides));
+    return out('🎲 ' + (n === 1 ? 'I rolled a ' + rolls[0] + (sides === 6 ? '.' : ' (d' + sides + ').') : 'I rolled ' + rolls.join(', ') + ' (d' + sides + '). Total: ' + rolls.reduce((a, b) => a + b, 0) + '.'));
+  }
+  if ((m = q.match(/random number (?:between|from) (-?\d+) (?:and|to) (-?\d+)/))) {
+    let a = +m[1], b = +m[2]; if (a > b) [a, b] = [b, a]; if (b - a > 1e9) return out('Pick a smaller range, please.');
+    return out('🎲 ' + (a + Math.floor(r() * (b - a + 1))));
+  }
+  if (/\brock,? paper,? scissors\b|\brps\b/.test(q)) {
+    const mine = q.replace(/rock,? paper,? scissors/, '').match(/\b(rock|paper|scissors)\b/);
+    if (!mine) return out('Let\'s play! Say "@AI rps rock", "@AI rps paper" or "@AI rps scissors".');
+    const you = mine[1], me = pick(['rock', 'paper', 'scissors'], r), beats = { rock: 'scissors', paper: 'rock', scissors: 'paper' };
+    return out('You: ' + you + '. Me: ' + me + '. ' + (you === me ? 'A draw!' : beats[you] === me ? 'You win! 🎉' : 'I win this time! 😄'));
+  }
+  if (/\b(8 ?ball|eight ball|magic 8|magic eight)\b/.test(q)) return out('🎱 ' + pick(EIGHTBALL, r) + ' (Just for fun. I can\'t really see the future!)');
+  if (/\bwould you rather\b/.test(q)) return out(pick(WYR, r));
+  if ((m = q.match(/\b(?:pick|choose|decide|select)\b:?\s*(?:between\s+)?(.+?\s(?:or)\s.+)$/)) || (m = q.match(/\bshould i (.+?\s(?:or)\s.+)$/))) {
+    const opts = m[1].split(/\s*(?:,|\bor\b)\s*/).map((s) => s.replace(/[?!.]+$/g, '').trim()).filter(Boolean);
+    if (opts.length >= 2 && opts.length <= 10) return out('I pick: ' + pick(opts, r) + '. (It\'s a random pick, so don\'t blame me if it goes wrong!)');
+  }
+  if (/\bjoke\b|make me laugh|something funny/.test(q)) return out(pick(JOKES, r));
+  if (/\bfun fact\b|\brandom fact\b|\btell me a fact\b|\bgive me a fact\b|\bdid you know\b|\bfact\b$/.test(q)) return out('Fun fact: ' + pick(FACTS, r));
+  if (/\btrivia\b|\bquiz me\b|\bquiz\b|ask me a question/.test(q)) {
+    const i = Math.floor(r() * TRIVIA.length), t = TRIVIA[i];
+    return out('🧠 Trivia time!\n' + t[0] + '\nAnyone can answer with "@AI answer: your answer". Say "@AI give up" to see it.', { state: { kind: 'trivia', accept: t[1], answerText: t[2], tries: 0, at: when.getTime() } });
+  }
+  if (/\briddle\b/.test(q)) {
+    const i = Math.floor(r() * RIDDLES.length), t = RIDDLES[i];
+    return out('🧩 Riddle time!\n' + t[0] + '\nAnyone can answer with "@AI answer: your answer". Say "@AI give up" to see it.', { state: { kind: 'riddle', accept: t[1], answerText: t[2], tries: 0, at: when.getTime() } });
+  }
+  if (/\b(i'?m|i am|im|so|im so) bored\b|\bnothing to do\b|\bentertain me\b/.test(q)) return out('Try one of these: "@AI trivia", "@AI riddle", "@AI would you rather", "@AI 8ball will I win?", "@AI roll 2d6", or ask me for a joke or a fun fact.');
+
+  // ---- maths and units ----
+  const hw = /\b(explain|what is|what are|what's|whats|how does|how do|tell me about|help with|define|meaning of)\b/.test(q);
+  const nr = numberReply(q); if (nr) return out(nr);
+  const cv = convReply(q); if (cv) return out(cv);
+  const mr = mathReply(q, false);
+  if (mr && !(/^[a-z' ]+$/.test(q))) return out(mr);
+
+  // ---- dates and time ----
+  if (/\bwhat('?s| is)? (the )?time\b|\bwhat time is it\b|\bcurrent time\b/.test(q)) {
+    return out('By your device\'s clock it was ' + when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + ' when you sent that. (I can\'t see a clock of my own.)');
+  }
+  if (/\bwhat('?s| is)? (the )?(date|day)\b|\bwhat day (is it|of the week)\b|\btoday'?s date\b|\bwhat is today\b/.test(q)) {
+    return out('By your device\'s clock, it was ' + when.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' when you sent that.');
+  }
+  if ((m = q.match(/\b(?:days?|sleeps?) (?:until|till|to|left (?:until|till|to))\s+(.+?)\??$/))) {
+    const w = m[1].replace(/^the\s+/, '').trim(); let mo = -1, dy = 0, label = '';
+    if (/christmas/.test(w)) { mo = 11; dy = 25; label = 'Christmas'; }
+    else if (/new year/.test(w)) { mo = 0; dy = 1; label = 'New Year\'s Day'; }
+    else if (/halloween/.test(w)) { mo = 9; dy = 31; label = 'Halloween'; }
+    else if (/valentine/.test(w)) { mo = 1; dy = 14; label = 'Valentine\'s Day'; }
+    else if (/anzac/.test(w)) { mo = 3; dy = 25; label = 'Anzac Day'; }
+    else if (/australia day/.test(w)) { mo = 0; dy = 26; label = 'Australia Day'; }
+    else { const a = w.match(/^(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([a-z]+)$/), b = w.match(/^([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?$/); const mn = a ? a[2] : b ? b[1] : ''; dy = a ? +a[1] : b ? +b[2] : 0; mo = MONTHS.findIndex((x) => mn && x.startsWith(mn.slice(0, 3)) && x.startsWith(mn.slice(0, Math.max(3, mn.length)))); label = mo >= 0 ? dy + ' ' + MONTHS[mo].replace(/^./, (c) => c.toUpperCase()) : ''; if (dy < 1 || dy > 31) mo = -1; }
+    if (mo >= 0) { const n = daysUntil(when, mo, dy); return out(n === 0 ? 'That\'s today! 🎉' : 'There ' + (n === 1 ? 'is 1 day' : 'are ' + n + ' days') + ' until ' + label + ' (counting from the day you sent that).'); }
+  }
+
+  // ---- this website ----
+  if (/\b(rooms?|channels?)\b/.test(q) && /\b(what|which|list|show|are there|how many|tell)\b|^rooms?$/.test(q)) {
+    const rs = ctx.rooms || []; return out(rs.length ? 'There are ' + rs.length + ' rooms:\n' + rs.map((x) => x.emoji + ' ' + x.name + ' - ' + x.description).join('\n') : 'I can\'t see the room list right now.');
+  }
+  if (/\b(who is|who\'?s|who are) (the |a )?(moderator|mod|admin|owner|boss)\b|\bwho runs\b/.test(q)) return out('The moderator is @' + (ctx.moderator || 'xxx') + '. They can delete messages and mute or ban people.');
+  if (/\b(dm|dms|direct message|private message|message (him|her|them|someone|people) privately|pm someone|private chat)\b/.test(q)) return out('There are no private messages on ChatWorldAI. Everything happens in the rooms, where everyone can see it. And I never message anyone privately either.');
+  if (/\b(delete|remove) (a |my |the )?message\b|\bhow (do i|can i) delete\b/.test(q)) return out('Hover over (or tap) one of your own messages and press Delete. The moderator can delete any message.');
+  if (/\b(report|block)\b.*\b(someone|user|person|message)\b|\bsomeone is (being )?(mean|rude|bullying)\b/.test(q)) return out('ChatWorldAI has no report button yet. If someone is being unkind, tell the moderator (@' + (ctx.moderator || 'xxx') + ') or an adult you trust. Mutes and bans from ChatWorld apply here too.');
+  if (/\b(log ?in|sign ?in|sign ?up|register|password|account)\b/.test(q) && /\b(how|where|can|do|forgot|reset)\b/.test(q)) return out('ChatWorldAI uses your ChatWorld account: log in with the same username and password. There is no separate sign-up here, so make your account on ChatWorld first.');
+  if (/\bchatworld\b/.test(q) && !/\bchatworld ?ai\b/.test(q.replace('chatworld ai', 'chatworldai')) ) return out('ChatWorld is the main chat site, and ChatWorldAI uses the same accounts' + (ctx.chatworldUrl ? '. You can find it here: ' + ctx.chatworldUrl : '.'));
+  if (/\bchatworld ?ai\b|\bwhat is this (site|website|place)\b/.test(q.replace('chatworld ai', 'chatworldai'))) return out('ChatWorldAI is a group chat with rooms, where everyone can talk together and with me. You log in with your ChatWorld account. There are no private messages.');
+  if (/\b(how (do|can) i|how to) (talk|speak|chat|ask)\b.*\b(you|ai)\b|\bhow do i mention\b/.test(q)) return out('Start your message with @AI (or press the Ask AI button), then ask your question. I read your message and reply in the room for everyone to see.');
+  if (/\b(rules|be nice|behave)\b/.test(q) && /\b(what|are|the|chat)\b/.test(q)) return out('Be kind, do not spam, and do not share private information like your address or phone number. The moderator can delete messages and mute or ban people who break the rules.');
+  if (/\bmessage limit|how many messages|too fast|slow down\b/.test(q)) return out('You can send up to 5 messages every 10 seconds, and each message can be up to 500 characters.');
+
+  // ---- facts and homework ----
+  const cap = q.match(/\bcapital (?:city )?of (?:the )?([a-z ]+?)\??$/) || q.match(/^(?:what'?s |what is )?(?:the )?([a-z ]+?)'?s capital\??$/);
+  if (cap) { const c = cap[1].trim(); if (CAPITALS[c]) return out('The capital of ' + c.replace(/\b\w/g, (x) => x.toUpperCase()) + ' is ' + CAPITALS[c] + '.'); return out('I don\'t know the capital of ' + c.replace(/\b\w/g, (x) => x.toUpperCase()) + '. I only know about 60 or so countries.'); }
+  for (const [re, txt] of QUICK) if (re.test(q)) return out(txt);
+  if ((m = q.match(/\bhow many days (?:are )?in (january|february|march|april|may|june|july|august|september|october|november|december)\b/))) { const d = { january: 31, february: '28 (29 in a leap year)', march: 31, april: 30, may: 31, june: 30, july: 31, august: 31, september: 30, october: 31, november: 30, december: 31 }; return out(m[1].replace(/^./, (c) => c.toUpperCase()) + ' has ' + d[m[1]] + ' days.'); }
+  // things that need the live internet
+  if (/\b(what'?s|whats|how'?s|hows) the weather\b|\bweather (today|tomorrow|tonight|in|forecast|like|this week)\b|\bforecast\b|\b(latest|today'?s|breaking) news\b|\bwho (won|will win|is winning)\b|\b(election|bitcoin|stock market|share price|exchange rate)\b|\bprice of\b|\bwhat'?s the score\b|\bcurrent score\b/.test(q)) {
+    return out('I can\'t look things up online, so I can\'t tell you about the weather, news, scores or prices. A search engine or news site is the right place for that.');
+  }
+  // topics: need a question word, or the message is just the topic
+  const short = q.split(' ').length <= 5;
+  if (hw || short) {
+    for (const [re, i] of topicRes) if (re.test(q)) return out(TOPICS[i][0].replace(/^./, (c) => c.toUpperCase()) + ':\n' + TOPICS[i][2]);
+  }
+
+  // ---- things I can't do ----
+  if (/\b(translate|in (spanish|french|german|japanese|chinese|italian))\b/.test(q)) return out('I can\'t translate, sorry. I only know a small set of things. Say "help" to see them.');
+
+  // ---- nothing matched ----
+  const isQuestion = /\?\s*$/.test(String(rawText).trim()) || /^(what|what's|whats|why|how|who|whom|whose|where|when|which|can|could|do|does|did|is|are|am|will|would|should|if)\b/.test(q);
+  if (ctx.sass !== false) {
+    if (/^(ok|okay|k|lol|lmao|haha|hahaha|hmm|hm|oh|ah|yeah|yep|nope|no|yes)$/.test(q)) return out(pick(['Ok what?', 'Was that supposed to be a question?', 'Riveting. Do you have an actual question?'], r));
+    if (isQuestion) return out(pick(DONTKNOW, r));
+    return out(pick(CONFUSED, r));
+  }
+  if (hw || isQuestion) {
+    return out('I don\'t know that one, and I\'d rather say so than guess. I\'m a small program that only knows certain things (say "help" for the list, or "topics" for homework topics). Someone else in the room might know, or a teacher or a search engine can help.');
+  }
+  return out(pick(['I\'m not sure what you mean. Say "help" to see what I can do.', 'I didn\'t understand that one. Say "help" to see what I can do.'], r));
+}
+
+const api = { reply, hash, SKILLS_HELP, topics: TOPICS.map((t) => t[0]) };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AIBrain = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(() => {
+'use strict';
+// =====================================================================
+//  ChatWorldAI. One page. Uses the SAME Supabase project and accounts as ChatWorld.
+// =====================================================================
+const SUPABASE_URL = 'https://tiqfdpqgtiftsvissftd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_HMD47Dgcca4x_9g-Qhm6bA_mSk4-tP9';   // the public key (safe to share)
+const LOGIN_DOMAIN = 'gmail.com';          // same as ChatWorld: old-style accounts sign in with username@this
+const MODERATOR = 'xxx';                   // the moderator's username (the server also checks this)
+const PAGE_SIZE = 60, MAX_LEN = 500;
+// Where ChatWorld lives. On GitHub Pages this is your main site (NAME.github.io), otherwise set it here.
+const CHATWORLD_URL = /\.github\.io$/i.test(location.hostname) ? location.origin + '/' : '';
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+    else if (k === 'on') for (const [e, f] of Object.entries(v)) n.addEventListener(e, f);
+    else if (k === 'style') Object.assign(n.style, v); else if (k === 'attrs') for (const [a, b] of Object.entries(v)) n.setAttribute(a, b);
+    else n[k] = v;
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c);
+  return n;
+};
+function toast(msg, type) {
+  const t = el('div', { class: 'toast ' + (type || ''), text: msg }); $('#toasts').append(t);
+  setTimeout(() => t.remove(), 4500);
+}
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const S = {
+  user: null, me: null, rooms: [], room: null, ai: { enabled: false, name: 'ChatWorld AI' },
+  profiles: new Map(), messages: [], hasOlder: false, unread: new Map(), online: new Map(),   // online: user id -> room id
+  stick: true, msgChan: null, presChan: null, sending: false,
+};
+
+// ---------- People ----------
+const safeColor = (c) => (/^#[0-9a-fA-F]{6}$/.test(c || '') ? c : '#5865f2');
+const nameOf = (p) => (p && ((p.display_name && p.display_name.trim()) || p.username)) || 'Someone';
+const isMod = (p) => !!p && String(p.username || '').toLowerCase() === MODERATOR;
+const avatarUrl = (path) => SUPABASE_URL + '/storage/v1/object/public/avatars/' + String(path).split('/').map(encodeURIComponent).join('/');
+function avatar(p, cls = '') {
+  const n = el('span', { class: 'avatar ' + cls, text: (Array.from(nameOf(p))[0] || '?').toUpperCase(), style: { background: safeColor(p && p.avatar_color) } });
+  if (p && p.avatar_path) {
+    const img = el('img', { attrs: { src: avatarUrl(p.avatar_path), alt: '', loading: 'lazy', draggable: 'false' } });
+    img.addEventListener('error', () => img.remove()); n.append(img);
+  }
+  return n;
+}
+async function loadProfiles(ids) {
+  const need = [...new Set(ids)].filter((i) => i && !S.profiles.has(i));
+  if (!need.length) return;
+  const { data } = await db.from('profiles').select('*').in('id', need);
+  (data || []).forEach((p) => S.profiles.set(p.id, p));
+}
+
+// ---------- Login ----------
+const USERNAME_RE = /^[A-Za-z0-9_]{3,20}$/;
+function friendlyAuthError(e) {
+  const m = (e && e.message) || '';
+  if (/invalid login credentials/i.test(m)) return 'Wrong username or password.';
+  if (/banned/i.test(m) || (e && e.code === 'user_banned')) return 'This account can not use ChatWorld.';
+  if (/rate limit|too many/i.test(m)) return 'Too many tries. Please wait a minute and try again.';
+  if (/email not confirmed/i.test(m)) return 'Your ChatWorld account still needs confirming.';
+  return 'Could not log in. Check your internet and try again.';
+}
+$('#login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('#login-error'), btn = $('#login-btn'); err.textContent = '';
+  const username = $('#login-user').value.trim(), password = $('#login-pass').value;
+  if (!username || !password) { err.textContent = 'Please enter your username and password.'; return; }
+  if (!USERNAME_RE.test(username)) { err.textContent = 'Wrong username or password.'; return; }
+  btn.disabled = true; btn.textContent = 'Logging in…';
+  let email = username.toLowerCase() + '@' + LOGIN_DOMAIN;
+  try { const r = await db.rpc('login_email', { check_name: username }); if (r && typeof r.data === 'string' && r.data) email = r.data; } catch (x) { /* fall back to the old style address */ }
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  btn.disabled = false; btn.textContent = 'Log in';
+  if (error) err.textContent = friendlyAuthError(error);
+});
+$('#logout').addEventListener('click', async () => { await db.auth.signOut(); });
+
+// ---------- Start / stop ----------
+let started = false;
+async function enter(user) {
+  if (started && S.user && S.user.id === user.id) return;
+  S.user = user;
+  const { data: me } = await db.from('profiles').select('*').eq('id', user.id).maybeSingle();
+  if (!me) { await db.auth.signOut(); showLogin('Open ChatWorld once first to finish setting up your account, then log in here.'); return; }
+  if (me.is_banned) { await db.auth.signOut(); showLogin('This account can not use ChatWorld.'); return; }
+  started = true; S.me = me; S.profiles.set(me.id, me);
+  $('#splash').hidden = true; $('#login').hidden = true; $('#app').hidden = false;
+  $('#me-name').replaceChildren(nameOf(me)); $('#me-avatar').replaceChildren(avatar(me, 'sm'));
+  setupPeopleList();
+  const ok = await loadRooms();
+  if (!ok) return;
+  startPresence(); startRealtime();
+  loadEveryone();
+  const want = (location.hash || '').replace('#', '');
+  openRoom(S.rooms.find((r) => r.id === want) || S.rooms[0]);
+}
+function showLogin(msg) {
+  started = false; S.user = null; S.me = null;
+  stopRealtime();
+  $('#splash').hidden = true; $('#app').hidden = true; $('#login').hidden = false;
+  $('#login-error').textContent = msg || ''; $('#login-pass').value = '';
+}
+db.auth.onAuthStateChange((event, session) => {
+  if (session && session.user) setTimeout(() => enter(session.user), 0);
+  else if (event === 'SIGNED_OUT' || event === 'INITIAL_SESSION') setTimeout(() => showLogin(), 0);
+});
+
+// ---------- Rooms + AI settings ----------
+async function loadRooms() {
+  const [r, s] = await Promise.all([db.from('ai_rooms').select('*').order('sort'), db.from('ai_settings').select('*').eq('id', 1).maybeSingle()]);
+  if (r.error || !r.data || !r.data.length) {
+    $('#feed-inner').replaceChildren(el('div', { class: 'setup-box' }, el('h2', { text: 'One setup step is missing' }),
+      el('p', { text: 'ChatWorldAI needs a one-time database update. The site owner needs to run supabase-ai.sql in Supabase (the steps are in README-AI.md), then refresh this page.' })));
+    $('#room-title').textContent = 'Setup needed'; $('#room-desc').textContent = '';
+    return false;
+  }
+  S.rooms = r.data; if (s.data) S.ai = { enabled: !!s.data.enabled, name: s.data.ai_name || 'ChatWorld AI' };
+  renderRooms(); renderAiCard(); return true;
+}
+function renderRooms() {
+  $('#room-list').replaceChildren(...S.rooms.map((r) => {
+    const u = S.unread.get(r.id) || 0;
+    return el('button', { class: 'room' + (S.room && S.room.id === r.id ? ' on' : ''), attrs: { type: 'button', 'data-room': r.id }, on: { click: () => { closeDrawers(); openRoom(r); } } },
+      el('span', { class: 'emo', text: r.emoji }), el('span', { class: 'rt' }, el('b', { text: r.name }), el('small', { class: 'muted', text: r.description })),
+      u ? el('span', { class: 'dot-unread', text: u > 9 ? '9+' : String(u) }) : null);
+  }));
+}
+function renderAiCard() {
+  $('#ai-name').textContent = S.ai.name; $('#think-name').textContent = S.ai.name;
+  $('#ai-orb').classList.toggle('off', !S.ai.enabled);
+  $('#ai-state').textContent = S.ai.enabled ? 'Listening in every room. Write @AI and ask it something. It may also chime in.' : 'Switched off right now.';
+  const t = $('#ai-toggle'); t.hidden = !isMod(S.me);
+  t.textContent = S.ai.enabled ? 'Switch AI off' : 'Switch AI on';
+}
+
+// ---------- Messages ----------
+const fmtTime = (d) => d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+function dayLabel(d) {
+  const t = new Date(), y = new Date(Date.now() - 864e5);
+  if (d.toDateString() === t.toDateString()) return 'Today';
+  if (d.toDateString() === y.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' });
+}
+function bodyNodes(text) {
+  const out = []; let last = 0; const re = /@(ai|[A-Za-z0-9_]{3,20})\b/gi; let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(document.createTextNode(text.slice(last, m.index)));
+    const isAi = m[1].toLowerCase() === 'ai';
+    out.push(el('span', { class: 'mention' + (isAi ? ' ai' : ''), text: m[0] })); last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(document.createTextNode(text.slice(last)));
+  return out;
+}
+function msgNode(m, prev) {
+  const ai = !!m.is_ai, p = ai ? null : S.profiles.get(m.sender_id), t = new Date(m.created_at);
+  const cont = prev && !m.local && !prev.local && prev.is_ai === m.is_ai && prev.sender_id === m.sender_id && (t - new Date(prev.created_at)) < 5 * 60e3 && t.toDateString() === new Date(prev.created_at).toDateString();
+  const row = el('div', { class: 'msg ' + (cont ? 'cont' : 'first') + (ai ? ' ai' : '') + (m.local ? ' system' : ''), attrs: { 'data-id': String(m.id) } });
+  const av = el('div', { class: 'av' }, ai ? el('div', { class: 'ai-orb', style: { '--s': '40px' } }) : avatar(p));
+  const top = el('div', { class: 'msg-top' },
+    el('span', { class: 'msg-name', text: ai ? S.ai.name : nameOf(p), style: ai ? { color: 'var(--aurora-a)' } : {}, on: ai ? {} : { click: () => p && openPerson(p) } }),
+    ai ? el('span', { class: 'badge-ai', text: 'AI' }) : (isMod(p) ? el('span', { class: 'badge-mod', text: 'Mod' }) : null),
+    el('span', { class: 'msg-time', text: fmtTime(t), attrs: { title: t.toLocaleString() } }));
+  const body = el('div', { class: 'msg-body' }, ...bodyNodes(m.content));
+  row.append(av, el('div', {}, cont ? null : top, body));
+  if (!m.local && !m.bot && ((m.sender_id && m.sender_id === S.user.id) || isMod(S.me))) {
+    row.append(el('div', { class: 'msg-actions' }, el('button', { text: 'Delete', attrs: { type: 'button', 'aria-label': 'Delete message' }, on: { click: () => delMessage(m) } })));
+  }
+  return row;
+}
+function renderFeed(keepScroll) {
+  const feed = $('#feed'), inner = $('#feed-inner'); const before = feed.scrollHeight - feed.scrollTop;
+  const kids = [];
+  if (S.hasOlder) kids.push(el('button', { class: 'older', text: 'Load earlier messages', attrs: { type: 'button' }, on: { click: loadOlder } }));
+  if (!S.messages.length) {
+    kids.push(el('div', { class: 'empty' }, el('div', { class: 'ai-orb' }), el('b', { text: 'It is quiet in ' + (S.room ? S.room.name : 'here') }), el('span', { text: 'Be the first to say something. Everyone in this room will see it.' })));
+  } else {
+    let prev = null, lastDay = '';
+    for (const m of withBot(S.messages)) {
+      const d = new Date(m.created_at).toDateString();
+      if (d !== lastDay) { kids.push(el('div', { class: 'day', text: dayLabel(new Date(m.created_at)) })); lastDay = d; prev = null; }
+      kids.push(msgNode(m, prev)); prev = m;
+    }
+  }
+  inner.replaceChildren(...kids);
+  if (keepScroll) feed.scrollTop = feed.scrollHeight - before; else if (S.stick) feed.scrollTop = feed.scrollHeight;
+}
+async function openRoom(room) {
+  if (!room) return;
+  S.room = room; S.messages = []; S.hasOlder = false; S.unread.set(room.id, 0); S.stick = true;
+  try { history.replaceState(null, '', '#' + room.id); } catch (e) { /* fine */ }
+  $('#room-title').textContent = room.emoji + '  ' + room.name; $('#room-desc').textContent = room.description;
+  renderRooms(); renderFeed(); $('#new-pill').hidden = true; setThinking(false);
+  trackPresence(); renderPeople();
+  const { data, error } = await db.from('ai_messages').select('*').eq('room_id', room.id).order('id', { ascending: false }).limit(PAGE_SIZE);
+  if (S.room !== room) return;
+  if (error) { toast('Could not load messages.', 'error'); return; }
+  const rows = (data || []).reverse(); await loadProfiles(rows.map((r) => r.sender_id));
+  if (S.room !== room) return;
+  S.messages = rows; S.hasOlder = (data || []).length >= PAGE_SIZE; renderFeed();
+  $('#compose-text').focus({ preventScroll: true });
+}
+async function loadOlder() {
+  const first = S.messages[0]; if (!first) return;
+  const { data } = await db.from('ai_messages').select('*').eq('room_id', S.room.id).lt('id', first.id).order('id', { ascending: false }).limit(PAGE_SIZE);
+  const rows = (data || []).reverse(); await loadProfiles(rows.map((r) => r.sender_id));
+  S.messages = rows.concat(S.messages); S.hasOlder = (data || []).length >= PAGE_SIZE; renderFeed(true);
+}
+async function onNewRow(row) {
+  if (!row) return;
+  if (!S.room || row.room_id !== S.room.id) {
+    S.unread.set(row.room_id, (S.unread.get(row.room_id) || 0) + 1); renderRooms(); return;
+  }
+  if (S.messages.some((m) => m.id === row.id)) return;
+  if (row.sender_id) await loadProfiles([row.sender_id]);
+  if (S.room.id !== row.room_id) return;
+  if (row.is_ai) setThinking(false);
+  const feed = $('#feed'); const near = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 140;
+  S.messages.push(row); S.stick = near || row.sender_id === S.user.id; planBotReply(row); renderFeed();
+  if (!S.stick) $('#new-pill').hidden = false;
+}
+function setThinking(on) { $('#thinking').hidden = !on; if (on && S.stick) $('#feed').scrollTop = $('#feed').scrollHeight; }
+window.ChatWorldAI = { setThinking };
+// ---------- The AI (a built-in program: same message in, same reply out, so everyone in a room sees the same thing) ----------
+const AI_SASS = true;                    // true = cheeky replies to silly questions. Set to false for always-polite.
+const botCache = new Map();              // "room:messageId" -> reply (so a reply never changes once shown)
+const botPending = new Set();            // live replies still "typing"
+function botFor(m, state, lastBotAt) {
+  const key = S.room.id + ':' + m.id;
+  if (botCache.has(key)) return botCache.get(key);
+  let r = null;
+  try {
+    r = window.AIBrain.reply(m.content, { id: m.id, roomId: S.room.id, when: new Date(m.created_at), mentioned: /(^|\s)@ai\b/i.test(m.content),
+      user: nameOf(S.profiles.get(m.sender_id)), rooms: S.rooms, moderator: MODERATOR, aiName: S.ai.name, chatworldUrl: CHATWORLD_URL, state, lastBotAt, sass: AI_SASS });
+  } catch (e) { r = null; }
+  botCache.set(key, r); return r;
+}
+// the messages on screen = real messages + the AI's replies (made on this device, never stored or sent)
+function withBot(list) {
+  if (!S.ai.enabled || !S.room || !window.AIBrain) return list;
+  const out = []; let state = null, lastBotAt = 0;
+  for (const m of list) {
+    out.push(m);
+    if (m.is_ai || m.local || m.bot || !m.sender_id) continue;
+    const r = botFor(m, state, lastBotAt);
+    if (r && r.state !== undefined) state = r.state;
+    if (!r || !r.text || botPending.has(S.room.id + ':' + m.id)) continue;
+    const t = new Date(new Date(m.created_at).getTime() + 1000);
+    lastBotAt = t.getTime();
+    out.push({ id: 'bot-' + m.id, bot: true, is_ai: true, sender_id: null, room_id: S.room.id, created_at: t.toISOString(), content: r.text, reply_to: m.id });
+  }
+  return out;
+}
+// a new message just arrived live: if the AI will answer, show "thinking" for a moment first
+function planBotReply(row) {
+  if (!S.ai.enabled || !S.room || row.is_ai || !row.sender_id) return;
+  const key = S.room.id + ':' + row.id, roomId = S.room.id;
+  const upto = S.messages.slice(0, S.messages.findIndex((x) => x.id === row.id) + 1);
+  const rep = withBot(upto).find((x) => x.bot && x.reply_to === row.id);   // worked out in order, so quiz state and the 3-minute gap work
+  if (!rep) return;
+  botPending.add(key);                                                       // hide it until the "typing" pause is over
+  const mentioned = /(^|\s)@ai\b/i.test(row.content);
+  if (mentioned) setThinking(true);
+  const delay = 500 + (window.AIBrain.hash(key) % 800);
+  setTimeout(() => {
+    botPending.delete(key);
+    if (!S.room || S.room.id !== roomId) return;
+    if (mentioned) setThinking(false);
+    const feed = $('#feed'); const near = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 160;
+    S.stick = near || row.sender_id === S.user.id; renderFeed(); if (!S.stick) $('#new-pill').hidden = false;
+  }, delay);
+}
+$('#ai-toggle').addEventListener('click', async () => {
+  const b = $('#ai-toggle'); b.disabled = true;
+  const { error } = await db.rpc('ai_set_enabled', { p_enabled: !S.ai.enabled });
+  b.disabled = false;
+  if (error) { toast('Could not change that. Only the moderator can switch the AI.', 'error'); return; }
+  S.ai.enabled = !S.ai.enabled; renderAiCard(); renderFeed();
+  toast(S.ai.enabled ? S.ai.name + ' is on.' : S.ai.name + ' is off.', 'ok');
+});
+$('#feed').addEventListener('scroll', () => {
+  const f = $('#feed'); S.stick = f.scrollHeight - f.scrollTop - f.clientHeight < 140; if (S.stick) $('#new-pill').hidden = true;
+});
+$('#new-pill').addEventListener('click', () => { S.stick = true; $('#feed').scrollTop = $('#feed').scrollHeight; $('#new-pill').hidden = true; });
+async function delMessage(m) {
+  if (!confirm('Delete this message for everyone?')) return;
+  const { error } = await db.rpc('ai_delete_message', { mid: m.id });
+  if (error) { toast(/delete/i.test(error.message) ? error.message.replace(/^.*ERROR:\s*/, '') : 'Could not delete that message.', 'error'); return; }
+  S.messages = S.messages.filter((x) => x.id !== m.id); renderFeed(true);
+}
+
+// ---------- Sending ----------
+const ta = $('#compose-text');
+function autosize() { ta.style.height = 'auto'; ta.style.height = Math.min(150, ta.scrollHeight) + 'px'; const n = ta.value.length; const c = $('#count'); c.textContent = n > 400 ? n + ' / ' + MAX_LEN : ''; c.classList.toggle('warn', n > 470); }
+ta.addEventListener('input', autosize);
+ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#compose').requestSubmit(); } });
+$('#ask-ai').addEventListener('click', () => { if (!/(^|\s)@ai\b/i.test(ta.value)) ta.value = '@AI ' + ta.value; ta.focus(); autosize(); });
+function sendError(e) {
+  const m = ((e && e.message) || '').replace(/^.*ERROR:\s*/, '');
+  if (/too fast|muted|cannot send|up to 500|empty/i.test(m)) return m;
+  if (/ai_messages|schema cache|does not exist/i.test(m)) return 'ChatWorldAI needs the one-time database update (supabase-ai.sql).';
+  return 'Could not send. Check your internet and try again.';
+}
+$('#compose').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = ta.value.trim(); if (!text || S.sending || !S.room) return;
+  S.sending = true; $('#send').disabled = true;
+  const { data, error } = await db.from('ai_messages').insert({ room_id: S.room.id, content: text }).select().single();
+  S.sending = false; $('#send').disabled = false;
+  if (error) { toast(sendError(error), 'error'); return; }
+  ta.value = ''; autosize();
+  await onNewRow(data);
+  const mentioned = /(^|\s)@ai\b/i.test(text);
+  if (mentioned && !S.ai.enabled) {      // while the AI is off, say so right here (only you see this line)
+    S.messages.push({ id: 'local-' + Date.now(), local: true, is_ai: false, sender_id: null, room_id: S.room.id, created_at: new Date().toISOString(), content: S.ai.name + ' is switched off right now, so nobody will answer this. Everyone else in the room can still see your message.' });
+    S.stick = true; renderFeed();
+  }
+  ta.focus();
+});
+
+// ---------- People panel ----------
+let allPeople = [];
+function setupPeopleList() { $('#people-search').oninput = renderPeople; }
+async function loadEveryone() {
+  const { data } = await db.from('profiles').select('*').order('username').limit(400);
+  allPeople = data || []; allPeople.forEach((p) => S.profiles.set(p.id, p)); renderPeople();
+}
+function personRow(p) {
+  const on = S.online.has(p.id);
+  return el('button', { class: 'person', attrs: { type: 'button' }, on: { click: () => openPerson(p) } }, avatar(p, 'sm'),
+    el('span', { class: 'nm' }, el('b', { text: nameOf(p) + (p.id === S.user.id ? ' (you)' : '') }), el('small', { text: '@' + p.username })),
+    el('span', { class: 'status' + (on ? ' on' : ''), attrs: { title: on ? 'Online' : 'Offline' } }));
+}
+function renderPeople() {
+  if (!S.user) return;
+  const here = [...S.online.entries()].filter(([, r]) => S.room && r === S.room.id).map(([id]) => S.profiles.get(id)).filter(Boolean);
+  here.sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+  $('#here-n').textContent = String(here.length); $('#in-room-n').textContent = here.length ? '· ' + here.length : '';
+  $('#in-room').replaceChildren(...(here.length ? here.map(personRow) : [el('p', { class: 'muted', text: 'Nobody else is here right now.', style: { margin: '0 18px 8px', fontSize: '13px' } })]));
+  const q = $('#people-search').value.trim().toLowerCase();
+  const list = allPeople.filter((p) => !q || (p.username + ' ' + (p.display_name || '')).toLowerCase().includes(q));
+  list.sort((a, b) => (S.online.has(b.id) - S.online.has(a.id)) || nameOf(a).localeCompare(nameOf(b)));
+  $('#all-n').textContent = allPeople.length ? '· ' + allPeople.length : '';
+  $('#all-people').replaceChildren(...(list.length ? list.slice(0, 200).map(personRow) : [el('p', { class: 'muted', text: 'Nobody found.', style: { margin: '0 18px 8px', fontSize: '13px' } })]));
+}
+function openPerson(p) {
+  const online = S.online.get(p.id), room = online && S.rooms.find((r) => r.id === online);
+  const card = el('div', { class: 'modal-card', attrs: { role: 'dialog', 'aria-label': nameOf(p) + ' profile' } },
+    el('button', { class: 'icon-btn x', text: '✕', attrs: { type: 'button', 'aria-label': 'Close' }, on: { click: closeModal } }),
+    el('div', { style: { display: 'grid', placeItems: 'center' } }, avatar(p, 'lg')),
+    el('h2', { text: nameOf(p) }), el('div', { class: 'un', text: '@' + p.username }),
+    p.bio ? el('div', { class: 'bio', text: p.bio }) : null,
+    el('div', { class: 'where' + (online ? ' on' : '') }, el('span', { class: 'status' + (online ? ' on' : '') }), online ? (room ? 'In ' + room.emoji + ' ' + room.name : 'Online') : 'Not online right now'),
+    el('p', { class: 'note', text: 'Chatting happens in the rooms. There are no private messages on ChatWorldAI.' }));
+  $('#modal').replaceChildren(card); $('#modal').hidden = false;
+}
+function closeModal() { $('#modal').hidden = true; $('#modal').replaceChildren(); }
+$('#modal').addEventListener('click', (e) => { if (e.target === $('#modal')) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); closeDrawers(); } });
+
+// ---------- Live: who is online + new messages ----------
+function startPresence() {
+  stopPresence();
+  const ch = db.channel('chatworldai-online', { config: { presence: { key: S.user.id } } });
+  S.presChan = ch;
+  ch.on('presence', { event: 'sync' }, () => {
+    if (S.presChan !== ch) return;
+    const st = ch.presenceState(); S.online = new Map();
+    for (const [id, metas] of Object.entries(st)) { const m = metas[metas.length - 1]; S.online.set(id, m && m.room || ''); }
+    renderPeople();
+  }).subscribe((status) => { if (status === 'SUBSCRIBED') trackPresence(); });
+}
+function trackPresence() { if (S.presChan && S.room) { try { S.presChan.track({ room: S.room.id }); } catch (e) { /* fine */ } } }
+function stopPresence() { if (S.presChan) { try { db.removeChannel(S.presChan); } catch (e) { /* fine */ } S.presChan = null; } }
+function startRealtime() {
+  stopRealtime();
+  S.msgChan = db.channel('chatworldai-messages')
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'ai_messages' }, (p) => onNewRow(p.new))
+    .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'ai_messages' }, (p) => {
+      const id = p.old && p.old.id; if (id == null || !S.messages.some((m) => m.id === id)) return;
+      S.messages = S.messages.filter((m) => m.id !== id); renderFeed(true);
+    })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'ai_settings' }, (p) => {
+      if (p.new) { S.ai = { enabled: !!p.new.enabled, name: p.new.ai_name || 'ChatWorld AI' }; renderAiCard(); }
+    }).subscribe();
+}
+function stopRealtime() { stopPresence(); if (S.msgChan) { try { db.removeChannel(S.msgChan); } catch (e) { /* fine */ } S.msgChan = null; } }
+
+// ---------- Drawers (small screens) ----------
+function closeDrawers() { $('#rooms').classList.remove('open'); $('#people').classList.remove('open'); $('#backdrop').hidden = true; }
+function openDrawer(id) { closeDrawers(); $(id).classList.add('open'); $('#backdrop').hidden = false; }
+$('#open-people').addEventListener('click', () => openDrawer('#people'));
+$('#close-people').addEventListener('click', closeDrawers);
+$('#open-rooms').addEventListener('click', () => openDrawer('#rooms'));
+$('#backdrop').addEventListener('click', closeDrawers);
+const narrow = window.matchMedia('(max-width: 760px)');
+const syncNarrow = () => { $('#open-rooms').style.display = narrow.matches ? 'inline-grid' : 'none'; };
+narrow.addEventListener('change', syncNarrow); syncNarrow();
+
+// ---------- Links back to ChatWorld ----------
+if (CHATWORLD_URL) { $('#cw-link').href = CHATWORLD_URL; $('#cw-signup').href = CHATWORLD_URL; }
+else { $('#cw-link').hidden = true; $('#cw-signup').removeAttribute('target'); }
+
+// Safety: if Supabase never answers, show the login instead of a spinner forever.
+setTimeout(() => { if (!$('#splash').hidden) { db.auth.getSession().then((r) => { if (!r.data.session) showLogin(); }).catch(() => showLogin()); } }, 6000);
+})();
+</script>
+</body>
+</html>
